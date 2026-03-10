@@ -1,0 +1,131 @@
+/* Custom Scrollbar for better UI */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #ffffff; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* Main Container Styles */
+body {
+    background-color: #ffffff; /* Clean White Background */
+    margin: 0;
+    padding: 0;
+}
+
+.legal-container {
+    background-color: #ffffff; 
+    color: #000000; /* Solid Black Text */
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.8;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 80px 25px;
+    text-align: left;
+}
+
+/* Headings */
+.legal-container h1 {
+    color: #000000;
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.legal-container h2 {
+    color: #000000; 
+    font-size: 1.8rem;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb; /* Minimalist light grey line to separate sections */
+}
+
+.legal-container h3 {
+    color: #000000;
+    font-size: 1.4rem;
+    margin-top: 30px;
+}
+
+.legal-container h4 {
+    color: #000000;
+    font-size: 1.1rem;
+    margin-top: 25px;
+}
+
+/* Paragraphs & Text */
+.legal-container p {
+    color: #222222; /* Slightly softer black for comfortable reading */
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+/* Links */
+.legal-container a {
+    color: #000000;
+    text-decoration: underline;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.legal-container a:hover {
+    color: #666666;
+}
+
+.legal-container strong {
+    color: #000000; 
+    font-weight: 700;
+}
+
+/* Lists */
+.legal-container ul {
+    margin-bottom: 30px;
+    padding-left: 20px;
+}
+
+.legal-container li {
+    color: #222222;
+    margin-bottom: 15px;
+}
+
+/* Back Link Button */
+.legal-container .back-link {
+    display: inline-block;
+    margin-bottom: 40px;
+    font-size: 0.9rem;
+    color: #000000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.legal-container .back-link:hover {
+    color: #666666;
+    text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .legal-container { padding: 40px 20px; }
+    .legal-container h1 { font-size: 2.2rem; }
+}
+
+/* Back Icon Button Styling */
+.back-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background-color: #ffffff; 
+    color: #000000; 
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: 0.3s;
+    margin-bottom: 30px;
+    border: 1px solid #e5e7eb; /* Clean border for the button */
+}
+
+.back-icon-btn:hover {
+    background-color: #000000; /* Changes to black when hovered */
+    color: #ffffff;
+}

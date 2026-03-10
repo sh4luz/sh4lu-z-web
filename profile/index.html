@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Profile | sh4lu-z</title>
+    <style>
+        /* Main Layout & Card Style */
+        body { background: #050505; font-family: 'Inter', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; color: white; padding: 30px; box-sizing: border-box; }
+        .profile-card { 
+            background: #0f0f0f; border: 1px solid #1a1a1a; padding: 45px; 
+            border-radius: 25px; width: 100%; max-width: 700px; /* පළල වැඩි කළා */
+            box-shadow: 0 15px 50px rgba(0,0,0,0.7); position: relative; 
+        }
+        
+        /* Header Section */
+        .profile-header { display: flex; align-items: center; margin-bottom: 35px; padding-bottom: 25px; border-bottom: 2px solid #1a1a1a; }
+        .profile-img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid #00ff88; object-fit: cover; margin-right: 25px; box-shadow: 0 0 20px rgba(0, 255, 136, 0.2); }
+        .header-info h2 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+        .role-badge { display: inline-block; background: #1a1a1a; color: #00ff88; font-size: 12px; padding: 4px 12px; border-radius: 20px; border: 1px solid #333; margin-top: 8px; font-weight: 600; text-transform: uppercase; }
+        
+        /* Form Grid */
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; text-align: left; }
+        .full-width { grid-column: span 2; }
+        .input-group { position: relative; }
+        
+        /* Labels & Inputs */
+        label { display: block; color: #666; font-size: 12px; margin-bottom: 8px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
+        input, textarea { 
+            width: 100%; padding: 15px; background: #151515; border: 2px solid #222; border-radius: 12px; 
+            color: white; font-size: 15px; box-sizing: border-box; font-family: inherit; transition: 0.3s;
+        }
+        input:focus, textarea:focus { border-color: #00ff88; outline: none; background: #1a1a1a; }
+        textarea { resize: vertical; height: 100px; }
+        
+        /* Read-only fields (🚫 එක අයින් කරලා) */
+        .readonly { 
+            background: #0a0a0a !important; 
+            color: #888 !important; 
+            border-color: #1a1a1a !important; 
+            cursor: default; /* not-allowed අයින් කළා */
+        }
+
+        /* Copyable ID Field Style */
+        .copy-container { position: relative; cursor: pointer; }
+        .copy-container input { padding-right: 40px; cursor: pointer; border-color: #333; color: #00ff88; font-family: monospace; font-size: 16px; }
+        .copy-container:hover input { border-color: #00ff88; background: #121212; }
+        .copy-icon { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; fill: #444; transition: 0.3s; pointer-events: none; }
+        .copy-container:hover .copy-icon { fill: #00ff88; }
+
+        /* Buttons */
+        .btn-save { background: #00ff88; color: #000; border: none; padding: 16px; width: 100%; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .btn-save:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3); }
+        .back-link { display: block; margin-top: 25px; color: #444; text-decoration: none; font-size: 14px; text-align: center; font-weight: 600; }
+        .back-link:hover { color: #00ff88; }
+
+        /* Toast Notification */
+        #toast { visibility: hidden; background: #00ff88; color: #000; padding: 8px 16px; border-radius: 8px; position: fixed; top: 30px; left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 800; z-index: 100; box-shadow: 0 5px 15px rgba(0,255,136,0.4); }
+        #toast.show { visibility: visible; animation: slideInDown 0.3s, fadeOut 0.5s 1.5s forwards; }
+        @keyframes slideInDown { from { top: 0; opacity: 0; } to { top: 30px; opacity: 1; } }
+        @keyframes fadeOut { to { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <div id="toast">ID Copied to Clipboard!</div>
+        
+        <div class="profile-header">
+            <img id="profile-avatar" src="https://via.placeholder.com/110" class="profile-img">
+            <div class="header-info">
+                <h2 id="display-name">Loading Profile...</h2>
+                <span id="display-role" class="role-badge">Member</span>
+            </div>
+        </div>
+
+        <div class="input-grid">
+            <div class="input-group full-width" onclick="copyID()">
+                <label>Internal ID (Click to Copy)</label>
+                <div class="copy-container">
+                    <input type="text" id="field-id" class="readonly" readonly value="...">
+                    <svg class="copy-icon" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                </div>
+            </div>
+
+            <div class="input-group full-width">
+                <label>Email Address</label>
+                <input type="email" id="field-email" placeholder="Link an email address">
+            </div>
+
+            <div class="input-group full-width">
+                <label>Display Name</label>
+                <input type="text" id="field-name" placeholder="Your full name">
+            </div>
+
+            <div class="input-group">
+                <label>GitHub Username</label>
+                <input type="text" id="field-github-user" placeholder="e.g., sh4lu-z">
+            </div>
+            <div class="input-group">
+                <label>Profile Image URL</label>
+                <input type="text" id="field-img-link" placeholder="https://example.com/image.jpg">
+            </div>
+
+            <div class="input-group full-width">
+                <label>About Bio</label>
+                <textarea id="field-about" placeholder="Tell something about yourself..."></textarea>
+            </div>
+        </div>
+
+        <button class="btn-save" onclick="saveData()">Save Profile Updates</button>
+        <a href="/" class="back-link">← Back to Dashboard</a>
+    </div>
+
+    <script>
+        function getCookie(name) {
+            let value = "; " + document.cookie;
+            let parts = value.split("; " + name + "=");
+            if (parts.length === 2) return parts.pop().split(";").shift();
+        }
+
+        // ID එක Input Field එකෙන් අරගෙන Copy කරන Function එක
+        function copyID() {
+            const idField = document.getElementById("field-id");
+            idField.select();
+            idField.setSelectionRange(0, 99999); // For mobile devices
+
+            navigator.clipboard.writeText(idField.value).then(() => {
+                const t = document.getElementById("toast");
+                t.classList.add("show");
+                setTimeout(() => t.classList.remove("show"), 2000);
+            });
+        }
+
+        window.onload = async function() {
+            const uid = getCookie("user_id");
+            if (!uid) { window.location.href = "/"; return; }
+
+            try {
+                const res = await fetch(`/api/user/get?id=${uid}`);
+                const user = await res.json();
+
+                // UI Data Population
+                document.getElementById("display-name").innerText = user.username || "User";
+                document.getElementById("display-role").innerText = user.role || "Member";
+                document.getElementById("profile-avatar").src = user.img_link || "https://via.placeholder.com/110";
+
+                // Fields Population
+                document.getElementById("field-id").value = user.id;
+                document.getElementById("field-name").value = user.username || "";
+                document.getElementById("field-github-user").value = user.github_username || "";
+                document.getElementById("field-img-link").value = user.img_link || "";
+                document.getElementById("field-about").value = user.about || "";
+
+                // Email Locking Logic
+                const emailInput = document.getElementById("field-email");
+                emailInput.value = user.email || "";
+                if (user.email && user.email !== "") {
+                    emailInput.readOnly = true;
+                    emailInput.classList.add("readonly");
+                    // 🚫 ඉමෝජි එක එන්නේ නැති වෙන්න cursor: default දැම්මා CSS එකේ
+                }
+            } catch (e) { console.error("Profile load error:", e); }
+        };
+
+        async function saveData() {
+            const btn = document.querySelector(".btn-save");
+            const originalText = btn.innerText;
+            btn.innerText = "Saving Changes...";
+            btn.disabled = true;
+            
+            const payload = {
+                id: getCookie("user_id"),
+                username: document.getElementById("field-name").value,
+                email: document.getElementById("field-email").value,
+                github_username: document.getElementById("field-github-user").value,
+                img_link: document.getElementById("field-img-link").value,
+                about: document.getElementById("field-about").value
+            };
+
+            try {
+                const res = await fetch('/api/user/update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    document.cookie = "user_name=" + payload.username + "; path=/; max-age=" + (3600*24*7);
+                    alert("Profile updated successfully!");
+                    window.location.reload();
+                } else { throw new Error("Update failed"); }
+            } catch (err) {
+                alert("Failed to update profile. Please try again.");
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

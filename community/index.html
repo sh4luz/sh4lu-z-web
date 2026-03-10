@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sh4lu-z | Community</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <a href="/" id="dynamic-back-link" class="back-icon-btn" title="Go Back">
+              <i class="fas fa-arrow-left"></i>
+            </a>
+
+            <script>
+                 if (document.referrer && document.referrer.includes(window.location.hostname)) {
+                     document.getElementById('dynamic-back-link').setAttribute('href', 'javascript:history.back()');
+                 } else {
+                     document.getElementById('dynamic-back-link').setAttribute('href', '/');
+                 }
+           </script>
+            
+            <div class="brand-wrapper">
+                <img src="../images/logo.png" alt="logo" class="brand-logo">
+                <div class="brand-title">
+                    <h1>sh4lu-z <span>Community</span></h1>
+                    <p>Building the future, together.</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="community-grid" id="communityGrid">
+            </div>
+
+        <footer class="footer">
+            <p>&copy; 2026 sh4lu-z. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
+
