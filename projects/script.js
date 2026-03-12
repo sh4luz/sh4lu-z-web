@@ -48,11 +48,11 @@ const projectsData = [
   },
   {
     id: 4,
-    name: "Central URL Shortener",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1000&auto=format&fit=crop",
-    description: "විවිධ තැන් වල හෝස්ට් කරලා තියෙන ඇප්ස් වල ලින්ක් එක තැනකින් මැනේජ් කරන්න හදපු Centralized Link Shortener සර්විස් එකක්.",
+    name: "SYNTIOX SYNC",
+    image: "https://i.ibb.co/KpBwfdbb/Black-Dark-Futuristic-Cyberpunk-Poster.png",
+    description: "A secure WhatsApp session bridge designed for real-time server synchronization. It supports seamless connectivity via QR scans and pairing codes.",
     tech: ["Rust", "Docker", "Bash / Shell"],
-    link: "#"
+    link: "https://syntiox-sync.vercel.app"
   }
 ];
 
@@ -116,4 +116,5 @@ function showProjectDetails(project) {
 
 // මුලින්ම Run වෙන කොටස
 renderSidebar();
+
 showProjectDetails(projectsData[0]);
