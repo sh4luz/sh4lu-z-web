@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sh4lu-z | Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <a href="../index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Home</a>
+            <div class="brand-wrapper">
+                <img src="../images/logo.png" alt="logo" class="brand-logo">
+                <div class="brand-title">
+                    <h1>sh4lu-z <span>Connect</span></h1>
+                    <p>Get in touch for collaborations</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="contact-grid">
+            <div class="info-cards" id="infoCards"></div>
+
+            <div class="message-box">
+                <h3><i class="fas fa-paper-plane"></i> Send a Message</h3>
+                <form id="contactForm" action="https://formspree.io/f/xyknjdpn" method="POST">
+                    <div class="input-group">
+                        <label>Your Name</label>
+                        <input type="text" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Your Email</label>
+                        <input type="email" name="email" placeholder="email@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Message</label>
+                        <textarea name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="send-btn">Send Message <i class="fas fa-arrow-right"></i></button>
+                    <div id="formStatus"></div>
+                </form>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2026 sh4lu-z. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
