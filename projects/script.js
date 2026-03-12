@@ -51,7 +51,7 @@ const projectsData = [
     name: "SYNTIOX SYNC",
     image: "https://i.ibb.co/KpBwfdbb/Black-Dark-Futuristic-Cyberpunk-Poster.png",
     description: "A secure WhatsApp session bridge designed for real-time server synchronization. It supports seamless connectivity via QR scans and pairing codes.",
-    tech: ["Rust", "Docker", "Bash / Shell"],
+    tech: ["Node.js", "Docker", "HTML", "CSS", "JavaScript"],
     link: "https://syntiox-sync.vercel.app"
   }
 ];
@@ -118,3 +118,4 @@ function showProjectDetails(project) {
 renderSidebar();
 
 showProjectDetails(projectsData[0]);
+
