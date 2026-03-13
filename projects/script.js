@@ -141,7 +141,7 @@ const projectsData = [
     id: "syntiox-org-profile",
     name: "Syntiox R&D Organization",
     image: "https://sh4lu-z.vercel.app/assets/syntiox.png",
-    description:"**English:**  Syntiox is an elite open-source Research & Development organization dedicated to pushing the boundaries of technology at the intersection of Artificial Intelligence and Cybersecurity. Its primary mission is the engineering of high-performance solutions and intelligent systems that solve complex modern problems. The organization prioritizes deep research into Large Language Models (LLMs), specifically focusing on custom tokenizers and fine-tuning for regional languages such as Sinhala. Beyond AI, Syntiox excels in high-performance system design using Rust to build multi-threaded networking tools and security scanners. It also maintains a strong focus on ethical hacking, vulnerability assessment, and the creation of intelligent automation bot ecosystems. Guided by the philosophy of building the future through collaborative innovation, Syntiox invites global developers to contribute through forks and pull requests.                       **සිංහල:**                                                   Syntiox යනු කෘතිම බුද්ධිය (AI) සහ සයිබර් ආරක්ෂණය (Cybersecurity) යන ක්ෂේත්‍රයන්හි නව නිපැයුම් සිදු කරන ප්‍රමුඛ පෙළේ විවෘත මූලාශ්‍ර පර්යේෂණ සහ සංවර්ධන සංවිධානයකි. මෙහි ප්‍රධාන මෙහෙවර වන්නේ සංකීර්ණ ගැටළු සඳහා ඉහළ කාර්ය සාධනයක් සහිත තාක්ෂණික විසඳුම් සහ බුද්ධිමත් පද්ධති නිර්මාණය කිරීමයි. විශේෂයෙන්ම සිංහල භාෂාව වැනි කලාපීය භාෂා සඳහා Large Language Models (LLMs) සහ custom tokenizers සංවර්ධනය කිරීම කෙරෙහි මෙය දැඩි අවධානයක් යොමු කරයි. මීට අමතරව, Rust භාෂාව භාවිතා කරමින් බහු-නූල් (multi-threaded) ජාලකරණ මෙවලම් සහ ආරක්ෂක ස්කෑනර් නිර්මාණය කිරීම හරහා ඉහළ කාර්ය සාධනයක් සහිත පද්ධති සැලසුම් කිරීමට Syntiox කටයුතු කරයි. සදාචාරාත්මක හැකින් (Ethical Hacking), දුර්වලතා විශ්ලේෂණය සහ බුද්ධිමත් ස්වයංක්‍රීය බොට් පද්ධති නිර්මාණය කිරීම මෙහි සෙසු ප්‍රධාන අංග වේ. සහයෝගී නවෝත්පාදනය හරහා අනාගතය ගොඩනැගීමේ දර්ශනය මත පදනම්ව, මෙය ලොව පුරා සිටින සංවර්ධකයින්ට තම දායකත්වය ලබා දීමට විවෘතව ආරාධනා කරයි.",
+    description:"Syntiox is an elite open-source Research & Development organization dedicated to pushing the boundaries of technology at the intersection of Artificial Intelligence and Cybersecurity. Its primary mission is the engineering of high-performance solutions and intelligent systems that solve complex modern problems. The organization prioritizes deep research into Large Language Models (LLMs), specifically focusing on custom tokenizers and fine-tuning for regional languages such as Sinhala. Beyond AI, Syntiox excels in high-performance system design using Rust to build multi-threaded networking tools and security scanners. It also maintains a strong focus on ethical hacking, vulnerability assessment, and the creation of intelligent automation bot ecosystems. Guided by the philosophy of building the future through collaborative innovation, Syntiox invites global developers to contribute through forks and pull requests.",
     tech: ["GitHub", "Git"],
     link: "https://github.com/syntiox"
 },
@@ -202,7 +202,15 @@ const projectsData = [
     description: "Software Development All the main Git commands used daily and what they do are explained here in simple Sinhala, it is made for the needs of users who use git, all the commands used in daily life are here, not only in the background but also in modern times.",
     tech: ["HTML5", "CSS3"],
     link: "https://sh4lu-z-eight.vercel.app/"
-}
+},
+{
+    id: 9,
+    name: "Singlish Converter",
+    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop",
+    description: "Software Development All the main Git commands used daily and what they do are explained here in simple Sinhala, it is made for the needs of users who use git, all the commands used in daily life are here, not only in the background but also in modern times.",
+    tech: ["HTML5", "CSS3"],
+    link: "https://sh4lu-z-eight.vercel.app/"
+}    
 ];
 
 const sidebarList = document.getElementById('sidebarList');
@@ -267,6 +275,7 @@ function showProjectDetails(project) {
 renderSidebar();
 
 showProjectDetails(projectsData[0]);
+
 
 
 
