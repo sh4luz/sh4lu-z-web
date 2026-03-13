@@ -8,17 +8,17 @@
 <body>
 
 <div class="legal-container">
-    <a href="/" id="dynamic-back-link" class="back-link">← Go Back</a>
+      <a href="/" id="dynamic-back-link" class="back-icon-btn" title="Go Back">
+              <i class="fas fa-arrow-left"></i>
+            </a>
 
-<script>
-    
-    if (document.referrer && document.referrer.includes(window.location.hostname)) {
-        document.getElementById('dynamic-back-link').setAttribute('href', 'javascript:history.back()');
-    } else {
-    
-        document.getElementById('dynamic-back-link').setAttribute('href', '/');
-    }
-</script>
+            <script>
+                 if (document.referrer && document.referrer.includes(window.location.hostname)) {
+                     document.getElementById('dynamic-back-link').setAttribute('href', 'javascript:history.back()');
+                 } else {
+                     document.getElementById('dynamic-back-link').setAttribute('href', '/');
+                 }
+           </script>
 
     <h1>Privacy Policy</h1>
     <p>Last updated: March 13, 2026</p>
