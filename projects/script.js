@@ -156,10 +156,11 @@ const projectsData = [
   {
     id: 3,
     name: "Ultra-UI-Collection",
-    image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1000&auto=format&fit=crop",
-    description: "A curated collection of high-performance modern UI components using Tailwind.<a href='https://ultra-ui-collection.vercel.app/'>view live sites</a> ",
-    tech: ["html", "css",],
-    link: "https://github.com/sh4lu-z/Ultra-UI-Collection"
+    image: "https://i.ibb.co/0RpC42Pj/Screenshot-2026-03-13-194916.png",
+    description: "A curated collection of high-performance modern UI components using Tailwind.<a href='https://github.com/sh4lu-z/Ultra-UI-Collection'>code=Github</a> ",
+    tech: ["HTML5", "CSS3",],
+    link: "https://ultra-ui-collection.vercel.app/"
+      
   },
   {
     id: 4,
@@ -247,6 +248,7 @@ function showProjectDetails(project) {
 renderSidebar();
 
 showProjectDetails(projectsData[0]);
+
 
 
 
