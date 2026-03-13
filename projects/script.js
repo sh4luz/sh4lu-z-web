@@ -1,5 +1,6 @@
-// 1. Tech Stack (Icons and Colors - ඔයාගේ පරණ එකමයි)
+// 1. Tech Stack (Icons and Colors)
 const techStack = [
+    // ⚠️ මචන්, ඔයාගේ පරණ script.js එකේ තිබ්බ විශාල Tech ලිස්ට් එක (අයිටම් 100ම) අකුරක්වත් අඩු නොකර මෙතනට Paste කරන්න.
     { name: "JavaScript", icon: "fab fa-js", color: "text-yellow-400" },
     { name: "Node.js", icon: "fab fa-node-js", color: "text-green-500" },
     { name: "Python", icon: "fab fa-python", color: "text-blue-400" },
@@ -17,6 +18,8 @@ const techStack = [
     { name: "Git", icon: "fab fa-git-alt", color: "text-red-500" },
     { name: "HTML5", icon: "fab fa-html5", color: "text-orange-500" },
     { name: "CSS3", icon: "fab fa-css3-alt", color: "text-blue-400" }
+    
+    // 👇 ඔයාගේ (Frontend, Backend, Programming Languages) ඉතුරු ටික අනිවාර්යයෙන්ම මෙතනින් දාන්න! 👇
 ];
 
 // 2. Global Variables
@@ -24,16 +27,11 @@ let projectsData = [];
 const sidebarList = document.getElementById('sidebarList');
 const projectDetails = document.getElementById('projectDetails');
 
-// 3. GitHub API හරහා md ෆයිල් ලිස්ට් එක Auto හොයාගන්න Function එක (අවුල හැදුවා)
+// 3. API හරහා md ෆයිල් ලිස්ට් එක ගන්න Function එක
 async function getAutoMdFiles() {
     try {
-        // දැන් කෙලින්ම ගිට්හබ් එකට යන්නේ නෑ, අපේම API එකෙන් ගන්නවා
         const response = await fetch('/api/get-projects');
-        
-        if (!response.ok) {
-            return []; 
-        }
-        
+        if (!response.ok) return []; 
         const mdFiles = await response.json();
         return mdFiles;
     } catch (error) {
@@ -45,13 +43,10 @@ async function getAutoMdFiles() {
 // 4. .md ෆයිල් කියවලා Data හදාගන්න Function එක
 async function loadProjects() {
     projectsData = []; 
-
-    // මෙතනින් ලිස්ට් එක auto ගන්නවා
     const mdFiles = await getAutoMdFiles();
 
     for (const file of mdFiles) {
         try {
-            // ෆයිල් ටික දැන් කෙලින්ම ගිට්හබ් එකෙන්ම කියවන්නත් පුළුවන්, local නම් local.
             const response = await fetch(`md/${file}`);
             if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
             const text = await response.text();
@@ -84,7 +79,7 @@ async function loadProjects() {
     }
 }
 
-// 5. Sidebar එකේ List එක Render කිරීම
+// 5. Sidebar Render
 function renderSidebar() {
     sidebarList.innerHTML = '';
     projectsData.forEach((project, index) => {
@@ -107,14 +102,15 @@ function renderSidebar() {
     });
 }
 
-// 6. දකුණු පැත්තේ විස්තර පෙන්වීම
+// 6. දකුණු පැත්තේ විස්තර පෙන්වීම (කැපිටල්/සිම්පල් හඳුනාගැනීම)
 function showProjectDetails(project) {
     const techTags = project.tech.map(techName => {
-        const techObj = techStack.find(t => t.name === techName) || { icon: "fas fa-code", color: "text-white" };
+        // ⚠️ මේ තියෙන්නේ අර අඩුවෙලා තිබ්බ කැපිටල්/සිම්පල් හඳුනාගන්න කෑල්ල!
+        const techObj = techStack.find(t => t.name.toLowerCase() === techName.toLowerCase()) || { name: techName, icon: "fas fa-code", color: "text-white" };
         return `
             <span class="tech-tag">
                 <i class="${techObj.icon} ${techObj.color}"></i>
-                ${techName}
+                ${techObj.name}
             </span>
         `;
     }).join('');
@@ -141,5 +137,5 @@ function showProjectDetails(project) {
     `;
 }
 
-// 7. පිටුව ලෝඩ් වෙද්දීම Projects ටික ගන්න Function එක Call කරනවා
+// 7. Load Projects
 document.addEventListener('DOMContentLoaded', loadProjects);
