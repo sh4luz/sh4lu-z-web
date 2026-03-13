@@ -27,18 +27,17 @@ const projectDetails = document.getElementById('projectDetails');
 // 3. GitHub API හරහා md ෆයිල් ලිස්ට් එක Auto හොයාගන්න Function එක (අවුල හැදුවා)
 async function getAutoMdFiles() {
     try {
-        const response = await fetch('https://api.github.com/repos/sh4lu-z/sh4lu-z-web/contents/projects/md');
+        // දැන් කෙලින්ම ගිට්හබ් එකට යන්නේ නෑ, අපේම API එකෙන් ගන්නවා
+        const response = await fetch('/api/get-projects');
         
         if (!response.ok) {
-            // ගිට්හබ් එකේ ෆෝල්ඩර් එක නැත්නම් හරි, ෆයිල් නැත්නම් හරි බොරු ෆයිල් යවන්නේ නෑ. හිස්ව යවනවා.
             return []; 
         }
         
-        const data = await response.json();
-        return data.filter(file => file.name.endsWith('.md')).map(file => file.name);
+        const mdFiles = await response.json();
+        return mdFiles;
     } catch (error) {
-        console.error("Error fetching file list from GitHub:", error);
-        // Error එකක් ආවත් බොරු ෆයිල් යවන්නේ නෑ
+        console.error("Error fetching file list from API:", error);
         return []; 
     }
 }
