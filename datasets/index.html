@@ -16,8 +16,10 @@
     
     <aside class="sidebar">
       <div class="sidebar-header">
-  <a href="/" id="dynamic-back-link" class="back-link">← Go Back</a>
-            
+          <a href="/" id="dynamic-back-link" class="back-icon-btn" title="Go Back">
+              <i class="fas fa-arrow-left"></i>
+            </a>
+
             <script>
                  if (document.referrer && document.referrer.includes(window.location.hostname)) {
                      document.getElementById('dynamic-back-link').setAttribute('href', 'javascript:history.back()');
@@ -59,3 +61,4 @@
 </body>
 
 </html>
+
