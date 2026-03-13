@@ -6,6 +6,7 @@
     <title>Add New Project - Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
         :root {
             --bg-main: #000000;
@@ -87,6 +88,39 @@
         .message { margin-top: 20px; padding: 15px; border-radius: 8px; display: none; text-align: center; font-weight: 500;}
         .success { background: rgba(39, 212, 148, 0.1); color: var(--accent); border: 1px solid var(--accent); }
         .error { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid #ef4444; }
+
+        /* Preview එකේ හැඩය පරණ සයිට් එකේ විදිහටම තියෙන්න */
+#livePreviewArea img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.preview-tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.preview-content {
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+#previewContainer {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+        
     </style>
 </head>
 <body>
@@ -132,10 +166,26 @@
             <input type="password" id="password" placeholder="Enter your secret password" required>
         </div>
 
-        <button type="submit" class="submit-btn" id="submitBtn">
-            <i class="fas fa-rocket"></i> Publish Project to GitHub
-        </button>
+        <div style="display: flex; gap: 15px; margin-top: 25px;">
+    <button type="button" class="submit-btn" id="previewBtn" style="background: #374151; color: white;">
+        <i class="fas fa-eye"></i> Show Preview
+    </button>
+    <button type="submit" class="submit-btn" id="submitBtn">
+        <i class="fas fa-rocket"></i> Publish Project
+    </button>
+</div>
     </form>
+
+    <div id="previewContainer" style="display: none; margin-top: 50px; padding-top: 30px; border-top: 2px solid var(--border);">
+    <h3 style="color: var(--accent); margin-bottom: 20px; font-size: 1.5rem;">
+        <i class="fas fa-magic"></i> Live Preview
+    </h3>
+    <div id="livePreviewArea" style="background: var(--bg-main); padding: 40px; border-radius: 16px; border: 1px solid var(--border);">
+        </div>
+    <p style="text-align: center; color: var(--text-secondary); margin-top: 20px; font-size: 0.85rem;">
+        සතුටුයි නේද? දැන් උඩට ගිහින් Publish කරන්න මචන්!
+    </p>
+</div>
 
     <div id="messageBox" class="message"></div>
 </div>
@@ -251,6 +301,47 @@
             submitBtn.innerHTML = '<i class="fas fa-rocket"></i> Publish Project to GitHub';
         }
     });
+
+    // Preview බටන් එක වැඩ කරන විදිහ
+document.getElementById('previewBtn').addEventListener('click', () => {
+    const previewContainer = document.getElementById('previewContainer');
+    const livePreviewArea = document.getElementById('livePreviewArea');
+    
+    const name = document.getElementById('name').value;
+    const image = document.getElementById('image').value;
+    const content = document.getElementById('content').value;
+    const techInput = document.getElementById('techInput').value;
+    const link = document.getElementById('link').value;
+
+    if (!name || !content) {
+        alert("ප්‍රොජෙක්ට් නම සහ විස්තරය නැතුව Preview බලන්න බෑ මචන්!");
+        return;
+    }
+
+    const techs = techInput.split(',').map(t => t.trim()).filter(t => t !== "");
+    const techTagsHtml = techs.map(t => {
+        const match = knownTech.find(kt => kt.name.toLowerCase() === t.toLowerCase());
+        const icon = match ? match.icon : "fas fa-code";
+        const color = match ? match.color : "text-white";
+        const finalName = match ? match.name : t;
+        return `<span class="tech-tag"><i class="${icon} ${color}"></i> ${finalName}</span>`;
+    }).join('');
+
+    // Markdown HTML වලට හැරවීම
+    const htmlContent = marked.parse(content);
+
+    livePreviewArea.innerHTML = `
+        <img src="${image}" alt="${name}" onerror="this.src='https://via.placeholder.com/800x400?text=Invalid+Image+URL'">
+        <h2 class="project-title" style="font-size: 2.5rem; margin-bottom: 20px; color: #fff;">${name}</h2>
+        <div class="preview-tech-stack">${techTagsHtml}</div>
+        <div class="preview-content" style="margin-top: 25px;">${htmlContent}</div>
+        ${link ? `<a href="${link}" target="_blank" class="project-link" style="margin-top:25px; display:inline-block;">View Live Project</a>` : ''}
+    `;
+
+    previewContainer.style.display = 'block';
+    previewContainer.scrollIntoView({ behavior: 'smooth' });
+});
+    
 </script>
 
 </body>
