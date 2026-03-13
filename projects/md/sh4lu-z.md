@@ -1,6 +1,6 @@
 ---
 name: "sh4lu_z"
-image: "https://github.dev/sh4lu-z/sh4lu-z-web/blob/main/images/sh4lu-z.png"
+image: "https://raw.githubusercontent.com/sh4lu-z/sh4lu-z-web/main/images/sh4lu-z.png"
 tech: ["node.js"]
 link: "https://github.dev/sh4lu-z/sh4lu-z-web"
 ---
