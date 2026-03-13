@@ -1,6 +1,5 @@
-
+// 1. Tech Stack (Icons and Colors - ඔයාගේ පරණ එකමයි)
 const techStack = [
-
     { name: "JavaScript", icon: "fab fa-js", color: "text-yellow-400" },
     { name: "Node.js", icon: "fab fa-node-js", color: "text-green-500" },
     { name: "Python", icon: "fab fa-python", color: "text-blue-400" },
@@ -17,270 +16,131 @@ const techStack = [
     { name: "Docker", icon: "fab fa-docker", color: "text-blue-400" },
     { name: "Git", icon: "fab fa-git-alt", color: "text-red-500" },
     { name: "HTML5", icon: "fab fa-html5", color: "text-orange-500" },
-    { name: "CSS3", icon: "fab fa-css3-alt", color: "text-blue-400" },
-
-    // --- Programming Languages (15+) ---
-    { name: "TypeScript", icon: "fab fa-js-square", color: "text-blue-500" },
-    { name: "Go (Golang)", icon: "fab fa-google", color: "text-cyan-400" },
-    { name: "Java", icon: "fab fa-java", color: "text-red-500" },
-    { name: "PHP", icon: "fab fa-php", color: "text-indigo-400" },
-    { name: "Swift", icon: "fab fa-swift", color: "text-orange-400" },
-    { name: "Kotlin", icon: "fas fa-mobile-alt", color: "text-purple-500" },
-    { name: "Ruby", icon: "fas fa-gem", color: "text-red-600" },
-    { name: "Dart", icon: "fas fa-bullseye", color: "text-blue-400" },
-    { name: "Solidity", icon: "fab fa-ethereum", color: "text-gray-400" },
-    { name: "Zig", icon: "fas fa-bolt", color: "text-orange-300" },
-    { name: "Assembly", icon: "fas fa-microchip", color: "text-green-600" },
-    { name: "Julia", icon: "fas fa-terminal", color: "text-purple-600" },
-    { name: "Haskell", icon: "fas fa-lambda", color: "text-indigo-500" },
-    { name: "Lua", icon: "fas fa-moon", color: "text-blue-300" },
-    { name: "C#", icon: "fas fa-hashtag", color: "text-purple-600" },
-
-    // --- Frontend Development (15+) ---
-    { name: "Next.js", icon: "fas fa-N", color: "text-white" },
-    { name: "Vue.js", icon: "fab fa-vuejs", color: "text-green-400" },
-    { name: "Svelte", icon: "fas fa-fire", color: "text-orange-600" },
-    { name: "Angular", icon: "fab fa-angular", color: "text-red-500" },
-    { name: "Tailwind CSS", icon: "fab fa-css3", color: "text-cyan-400" },
-    { name: "Sass", icon: "fab fa-sass", color: "text-pink-400" },
-    { name: "Bootstrap", icon: "fab fa-bootstrap", color: "text-purple-500" },
-    { name: "Redux", icon: "fas fa-atom", color: "text-purple-400" },
-    { name: "Three.js", icon: "fas fa-cube", color: "text-white" },
-    { name: "WebAssembly", icon: "fas fa-file-code", color: "text-indigo-400" },
-    { name: "Vite", icon: "fas fa-bolt", color: "text-yellow-300" },
-    { name: "Webpack", icon: "fas fa-box", color: "text-blue-400" },
-    { name: "Figma", icon: "fab fa-figma", color: "text-pink-500" },
-    { name: "jQuery", icon: "fas fa-dollar-sign", color: "text-blue-500" },
-    { name: "Remix", icon: "fas fa-rocket", color: "text-white" },
-
-    // --- Backend & Cloud (20+) ---
-    { name: "Express.js", icon: "fas fa-server", color: "text-gray-400" },
-    { name: "Fastify", icon: "fas fa-tachometer-alt", color: "text-yellow-400" },
-    { name: "NestJS", icon: "fas fa-cat", color: "text-red-500" },
-    { name: "Bun Runtime", icon: "fas fa-cookie", color: "text-orange-200" },
-    { name: "Deno", icon: "fas fa-saucer-dragon", color: "text-white" },
-    { name: "GraphQL", icon: "fas fa-project-diagram", color: "text-pink-600" },
-    { name: "Apollo Client", icon: "fas fa-rocket", color: "text-purple-500" },
-    { name: "Django", icon: "fab fa-python", color: "text-green-800" },
-    { name: "FastAPI", icon: "fas fa-bolt", color: "text-teal-400" },
-    { name: "AWS", icon: "fab fa-aws", color: "text-orange-400" },
-    { name: "Google Cloud", icon: "fab fa-google", color: "text-blue-500" },
-    { name: "Azure", icon: "fab fa-microsoft", color: "text-blue-400" },
-    { name: "Kubernetes", icon: "fas fa-dharmachakra", color: "text-blue-500" },
-    { name: "Terraform", icon: "fas fa-cloud", color: "text-purple-400" },
-    { name: "Nginx", icon: "fas fa-network-wired", color: "text-green-500" },
-    { name: "Vercel", icon: "fas fa-triangle", color: "text-white" },
-    { name: "Firebase", icon: "fas fa-fire", color: "text-orange-400" },
-    { name: "Supabase", icon: "fas fa-bolt", color: "text-emerald-400" },
-    { name: "Kafka", icon: "fas fa-stream", color: "text-white" },
-    { name: "RabbitMQ", icon: "fas fa-exclamation-triangle", color: "text-orange-600" },
-
-    // --- Databases (10+) ---
-    { name: "PostgreSQL", icon: "fas fa-database", color: "text-blue-400" },
-    { name: "MongoDB", icon: "fas fa-leaf", color: "text-green-500" },
-    { name: "Redis", icon: "fas fa-memory", color: "text-red-500" },
-    { name: "MySQL", icon: "fas fa-server", color: "text-orange-500" },
-    { name: "SQLite", icon: "fas fa-feather", color: "text-blue-300" },
-    { name: "Cassandra", icon: "fas fa-eye", color: "text-blue-500" },
-    { name: "Elasticsearch", icon: "fas fa-search", color: "text-yellow-400" },
-    { name: "Prisma", icon: "fas fa-shapes", color: "text-white" },
-    { name: "Pinecone (Vector DB)", icon: "fas fa-tree", color: "text-emerald-500" },
-    { name: "SurrealDB", icon: "fas fa-bolt", color: "text-pink-500" },
-
-    // --- Artificial Intelligence & Data Science (15+) ---
-    { name: "TensorFlow", icon: "fas fa-project-diagram", color: "text-orange-400" },
-    { name: "Keras", icon: "fas fa-brain", color: "text-red-600" },
-    { name: "Scikit-Learn", icon: "fas fa-chart-line", color: "text-orange-500" },
-    { name: "Pandas", icon: "fas fa-table", color: "text-indigo-400" },
-    { name: "NumPy", icon: "fas fa-calculator", color: "text-blue-400" },
-    { name: "Hugging Face", icon: "fas fa-smile", color: "text-yellow-400" },
-    { name: "LangChain", icon: "fas fa-link", color: "text-emerald-400" },
-    { name: "OpenAI SDK", icon: "fas fa-sparkles", color: "text-green-400" },
-    { name: "Stable Diffusion", icon: "fas fa-paint-brush", color: "text-purple-400" },
-    { name: "OpenCV", icon: "fas fa-camera", color: "text-green-400" },
-    { name: "Jupyter", icon: "fas fa-book", color: "text-orange-500" },
-    { name: "Matplotlib", icon: "fas fa-chart-bar", color: "text-blue-300" },
-    { name: "R Language", icon: "fab fa-r-project", color: "text-blue-500" },
-    { name: "NLTK", icon: "fas fa-language", color: "text-blue-400" },
-    { name: "Kibana", icon: "fas fa-chart-area", color: "text-pink-400" },
-
-    // --- Cybersecurity & Networking (15+) ---
-    { name: "Nmap", icon: "fas fa-search-location", color: "text-blue-400" },
-    { name: "Wireshark", icon: "fas fa-fish", color: "text-blue-300" },
-    { name: "Burp Suite", icon: "fas fa-ghost", color: "text-orange-600" },
-    { name: "Kali Linux", icon: "fab fa-linux", color: "text-blue-500" },
-    { name: "John the Ripper", icon: "fas fa-skull", color: "text-gray-400" },
-    { name: "Hydra", icon: "fas fa-dragon", color: "text-red-500" },
-    { name: "Aircrack-ng", icon: "fas fa-wifi", color: "text-blue-400" },
-    { name: "OWASP ZAP", icon: "fas fa-shield-virus", color: "text-blue-300" },
-    { name: "Ghidra", icon: "fas fa-eye-slash", color: "text-emerald-500" },
-    { name: "GDB", icon: "fas fa-bug", color: "text-green-400" },
-    { name: "Hashcat", icon: "fas fa-unlock-alt", color: "text-gray-300" },
-    { name: "Splunk", icon: "fas fa-chart-pie", color: "text-black" },
-    { name: "Snort", icon: "fas fa-piggy-bank", color: "text-red-400" },
-    { name: "Tor Network", icon: "fas fa-user-secret", color: "text-purple-500" },
-    { name: "Cloudflare", icon: "fab fa-cloudflare", color: "text-orange-400" },
-
-    // --- Tools, OS & Dev Experience (10+) ---
-    { name: "GitHub", icon: "fab fa-github", color: "text-white" },
-    { name: "Linux Arch", icon: "fab fa-linux", color: "text-blue-400" },
-    { name: "Ubuntu", icon: "fab fa-ubuntu", color: "text-orange-600" },
-    { name: "Postman", icon: "fas fa-envelope-open-text", color: "text-orange-500" },
-    { name: "VS Code", icon: "fas fa-file-code", color: "text-blue-500" },
-    { name: "Neovim", icon: "fas fa-terminal", color: "text-green-500" },
-    { name: "Insomnia", icon: "fas fa-moon", color: "text-purple-400" },
-    { name: "Prometheus", icon: "fas fa-fire", color: "text-orange-500" },
-    { name: "Grafana", icon: "fas fa-chart-line", color: "text-orange-400" },
-    { name: "Docker Compose", icon: "fas fa-boxes", color: "text-blue-400" },
-    { name: "Ansible", icon: "fas fa-cogs", color: "text-red-500" },
-    { name: "Jenkins", icon: "fab fa-jenkins", color: "text-blue-300" }
+    { name: "CSS3", icon: "fab fa-css3-alt", color: "text-blue-400" }
 ];
 
-const projectsData = [
-  {
-    id: "syntiox-org-profile",
-    name: "Syntiox R&D Organization",
-    image: "https://sh4lu-z.vercel.app/assets/syntiox.png",
-    description:"Syntiox is an elite open-source Research & Development organization dedicated to pushing the boundaries of technology at the intersection of Artificial Intelligence and Cybersecurity. Its primary mission is the engineering of high-performance solutions and intelligent systems that solve complex modern problems. The organization prioritizes deep research into Large Language Models (LLMs), specifically focusing on custom tokenizers and fine-tuning for regional languages such as Sinhala. Beyond AI, Syntiox excels in high-performance system design using Rust to build multi-threaded networking tools and security scanners. It also maintains a strong focus on ethical hacking, vulnerability assessment, and the creation of intelligent automation bot ecosystems. Guided by the philosophy of building the future through collaborative innovation, Syntiox invites global developers to contribute through forks and pull requests.",
-    tech: ["GitHub", "Git"],
-    link: "https://github.com/syntiox"
-},
-
-  {
-    id: 2,
-    name: "CIPHER MD",
-    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1000&auto=format&fit=crop",
-    description: "WhatsApp සඳහා විශේෂයෙන් නිර්මාණය කළ Bot එකක්. මෙයින් ස්වයංක්‍රීය පණිවිඩ යැවීම සහ වෙනත් පහසුකම් ලබා දෙනවා. සම්පූර්ණයෙන්ම සර්වර් එකක host කරලා තියෙන්නේ.",
-    tech: ["Node.js", "Docker", "MongoDB"],
-    link: "#"
-  },
-  {
-    id: 4,
-    name: "BizMate-WhatsApp-MD",
-    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1000&auto=format&fit=crop",
-    description: "Advanced AI-powered WhatsApp automation tool designed for business management and smart responses, this is not for entertainment but for people running small businesses. You can customize it according to your needs.",
-    tech: ["Node.js", "Docker", "MongoDB", "image & video hosting service"],
-    link: "https://github.com/sh4lu-z/bizmate-whatsapp-md"
-  },  
-  {
-    id: 4,
-    name: "Ultra-UI-Collection",
-    image: "https://i.ibb.co/0RpC42Pj/Screenshot-2026-03-13-194916.png",
-    description: "A curated collection of high-performance modern UI components using Tailwind.<a href='https://github.com/sh4lu-z/Ultra-UI-Collection'>code=Github</a> ",
-    tech: ["HTML5", "CSS3"],
-    link: "https://ultra-ui-collection.vercel.app/"
-      
-  },
-  {
-    id: 5,
-    name: "SYNTIOX SYNC",
-    image: "https://i.ibb.co/KpBwfdbb/Black-Dark-Futuristic-Cyberpunk-Poster.png",
-    description: "A secure WhatsApp session bridge designed for real-time server synchronization. It supports seamless connection via QR scans and pairing codes. The highlight is that you can easily connect it even with your own bot.",
-    tech: ["Node.js", "Docker", "HTML", "CSS", "JavaScript", "MongoDB"],
-    link: "https://syntiox-sync.vercel.app"
-  },
-    {
-    id: 6,
-    name: "SYNTIOX SYNC DEV",
-    image: "https://i.ibb.co/KpBwfdbb/Black-Dark-Futuristic-Cyberpunk-Poster.png",
-    description: "This is the developer mod for SYNTIOX SYNC, which includes how to connect it to your own bot, the API, and the code of another small bot.",
-    tech: ["Node.js", "Docker", "HTML", "CSS", "JavaScript", "MongoDB"],
-    link: "https://syntiox-sync.vercel.app"
-  },
-  {
-    id: 7,
-    name: "IRON BREAKER",
-    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop",
-    description: "IRON BREAKER is a high-performance, multi-threaded penetration testing and cybersecurity suite engineered entirely in Rust for maximum memory safety and execution speed. As a flagship security tool within the Syntiox ecosystem, it consolidates an extensive array of offensive security modules into a single, unified framework. Key capabilities include an ultra-fast asynchronous port scanner, a comprehensive web vulnerability scanner for detecting SQL injection and XSS, and a multi-threaded password cracker. The suite is further enhanced with a specialized Command and Control (C2) server module and an integrated AI analysis engine designed to interpret complex vulnerability reports and suggest remediation strategies. Built with the Tokio runtime and optimized for low-level system interaction, IRON BREAKER represents the next generation of intelligent, automated security auditing tools.",
-    tech: ["Rust", "Tokio", "AI", "Cybersecurity", "Multi-threading"],
-    link: "https://github.com/sh4lu-z/iron-breaker"
-}, 
-    {
-    id: 8,
-    name: "Git Commands web",
-    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop",
-    description: "Software Development All the main Git commands used daily and what they do are explained here in simple Sinhala, it is made for the needs of users who use git, all the commands used in daily life are here, not only in the background but also in modern times.",
-    tech: ["HTML5", "CSS3"],
-    link: "https://sh4lu-z-eight.vercel.app/"
-},
-{
-    id: 9,
-    name: "Singlish Converter",
-    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop",
-    description: "Software Development All the main Git commands used daily and what they do are explained here in simple Sinhala, it is made for the needs of users who use git, all the commands used in daily life are here, not only in the background but also in modern times.",
-    tech: ["HTML5", "CSS3"],
-    link: "https://sh4lu-z-eight.vercel.app/"
-}    
-];
-
+// 2. Global Variables
+let projectsData = []; 
 const sidebarList = document.getElementById('sidebarList');
 const projectDetails = document.getElementById('projectDetails');
 
-// 1. Sidebar එක Render කිරීම
+// 3. GitHub API හරහා md ෆයිල් ලිස්ට් එක Auto හොයාගන්න Function එක (අවුල හැදුවා)
+async function getAutoMdFiles() {
+    try {
+        const response = await fetch('https://api.github.com/repos/sh4lu-z/sh4lu-z-web/contents/projects/md');
+        
+        if (!response.ok) {
+            // ගිට්හබ් එකේ ෆෝල්ඩර් එක නැත්නම් හරි, ෆයිල් නැත්නම් හරි බොරු ෆයිල් යවන්නේ නෑ. හිස්ව යවනවා.
+            return []; 
+        }
+        
+        const data = await response.json();
+        return data.filter(file => file.name.endsWith('.md')).map(file => file.name);
+    } catch (error) {
+        console.error("Error fetching file list from GitHub:", error);
+        // Error එකක් ආවත් බොරු ෆයිල් යවන්නේ නෑ
+        return []; 
+    }
+}
+
+// 4. .md ෆයිල් කියවලා Data හදාගන්න Function එක
+async function loadProjects() {
+    projectsData = []; 
+
+    // මෙතනින් ලිස්ට් එක auto ගන්නවා
+    const mdFiles = await getAutoMdFiles();
+
+    for (const file of mdFiles) {
+        try {
+            // ෆයිල් ටික දැන් කෙලින්ම ගිට්හබ් එකෙන්ම කියවන්නත් පුළුවන්, local නම් local.
+            const response = await fetch(`md/${file}`);
+            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+            const text = await response.text();
+
+            const parts = text.split('---');
+            
+            if (parts.length >= 3) {
+                const yamlText = parts[1];
+                const mdText = parts.slice(2).join('---');
+
+                const frontMatter = jsyaml.load(yamlText); 
+                const htmlContent = marked.parse(mdText); 
+
+                projectsData.push({
+                    name: frontMatter.name,
+                    image: frontMatter.image,
+                    tech: frontMatter.tech || [],
+                    link: frontMatter.link || "", 
+                    content: htmlContent 
+                });
+            }
+        } catch (error) {
+            console.error(`Error loading ${file}:`, error);
+        }
+    }
+
+    renderSidebar(); 
+    if (projectsData.length > 0) {
+        showProjectDetails(projectsData[0]); 
+    }
+}
+
+// 5. Sidebar එකේ List එක Render කිරීම
 function renderSidebar() {
-  sidebarList.innerHTML = '';
-  projectsData.forEach((project, index) => {
-    const div = document.createElement('div');
-    div.className = `project-item ${index === 0 ? 'active' : ''}`;
-    // Arrow icon එක දකුණු පැත්තට
-    div.innerHTML = `${project.name} <i class="fas fa-chevron-right"></i>`;
-    
-    div.onclick = () => {
-      document.querySelectorAll('.project-item').forEach(el => el.classList.remove('active'));
-      div.classList.add('active');
-      
-      // Animation එක අලුත් වෙන්න DOM එක refresh කිරීම
-      projectDetails.style.animation = 'none';
-      projectDetails.offsetHeight; /* trigger reflow */
-      projectDetails.style.animation = null; 
-      
-      showProjectDetails(project);
-    };
-    sidebarList.appendChild(div);
-  });
+    sidebarList.innerHTML = '';
+    projectsData.forEach((project, index) => {
+        const div = document.createElement('div');
+        div.className = `project-item ${index === 0 ? 'active' : ''}`;
+        
+        div.innerHTML = `${project.name} <i class="fas fa-chevron-right"></i>`;
+        
+        div.onclick = () => {
+            document.querySelectorAll('.project-item').forEach(el => el.classList.remove('active'));
+            div.classList.add('active');
+            
+            projectDetails.style.animation = 'none';
+            projectDetails.offsetHeight; 
+            projectDetails.style.animation = null; 
+            
+            showProjectDetails(project);
+        };
+        sidebarList.appendChild(div);
+    });
 }
 
-// 2. Project එකේ විස්තර සහ Tech Stack එක Render කිරීම
+// 6. දකුණු පැත්තේ විස්තර පෙන්වීම
 function showProjectDetails(project) {
-  // Tech Array එක map කරලා, master techStack එකෙන් අදාල icon එකයි පාටයි හොයාගන්නවා
-  const techTags = project.tech.map(techName => {
-    // techStack array එකේ ඒ නම තියෙනවද බලනවා, නැත්තම් default icon එකක් දානවා
-    const techObj = techStack.find(t => t.name === techName) || { icon: "fas fa-code", color: "text-white" };
-    return `
-      <span class="tech-tag">
-        <i class="${techObj.icon} ${techObj.color}"></i>
-        ${techName}
-      </span>
+    const techTags = project.tech.map(techName => {
+        const techObj = techStack.find(t => t.name === techName) || { icon: "fas fa-code", color: "text-white" };
+        return `
+            <span class="tech-tag">
+                <i class="${techObj.icon} ${techObj.color}"></i>
+                ${techName}
+            </span>
+        `;
+    }).join('');
+    
+    const liveLinkHtml = project.link ? `
+        <a href="${project.link}" target="_blank" class="project-link" style="margin-top: 20px; display: inline-block;">
+            View Live Project <i class="fas fa-external-link-alt"></i>
+        </a>
+    ` : '';
+    
+    projectDetails.innerHTML = `
+        <img src="${project.image}" alt="${project.name}" class="project-image">
+        <h2 class="project-title">${project.name}</h2>
+        
+        <div class="tech-stack">
+            ${techTags}
+        </div>
+        
+        <div class="project-desc">
+            ${project.content}
+        </div>
+        
+        ${liveLinkHtml}
     `;
-  }).join('');
-  
-  // HTML එක Render කිරීම
-  projectDetails.innerHTML = `
-    <img src="${project.image}" alt="${project.name}" class="project-image">
-    <h2 class="project-title">${project.name}</h2>
-    
-    <div class="tech-stack">
-      ${techTags}
-    </div>
-    
-    <p class="project-desc">${project.description}</p>
-    
-    <a href="${project.link}" target="_blank" class="project-link">
-      View Live Project <i class="fas fa-external-link-alt"></i>
-    </a>
-  `;
 }
 
-// මුලින්ම Run වෙන කොටස
-renderSidebar();
-
-showProjectDetails(projectsData[0]);
-
-
-
-
-
-
-
-
-
+// 7. පිටුව ලෝඩ් වෙද්දීම Projects ටික ගන්න Function එක Call කරනවා
+document.addEventListener('DOMContentLoaded', loadProjects);
