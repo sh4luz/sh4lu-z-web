@@ -22,14 +22,18 @@ const techStack = [
 // 💡 Project විස්තර (Description එක ඇතුලේ <a> tags පාවිච්චි කරලා ලින්ක් දාන්න පුළුවන්!)
 const projectsData = [
   {
-    id: 1,
-    name: "Syntiox Web Platform",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop",
-    // බලන්න, මෙතන description එකේ HTML ලින්ක් එකක් පාවිච්චි කරලා තියෙනවා
-    description: "Syntiox බ්‍රෑන්ඩ් එක වෙනුවෙන් නිර්මාණය කරපු ප්‍රධාන වෙබ් අඩවිය සහ සේවාවන්. මේකෙන් බිස්නස් එකේ ඩිජිටල් පැවැත්ම කළමනාකරණය කරනවා. වැඩි විස්තර සඳහා <a href='https://github.com/syntiox' target='_blank'>Syntiox GitHub</a> පිටුව බලන්න.",
-    tech: ["HTML", "CSS", "JavaScript", "React"], // Tech Stack array එකේ තියෙන නම් දෙන්න
+    id: "syntiox-org-profile",
+    name: "Syntiox R&D Organization",
+    image: "https://sh4lu-z.vercel.app/assets/syntiox.png",
+    description: `
+**English:**
+Syntiox is an elite open-source Research & Development organization dedicated to pushing the boundaries of technology at the intersection of Artificial Intelligence and Cybersecurity. Its primary mission is the engineering of high-performance solutions and intelligent systems that solve complex modern problems. The organization prioritizes deep research into Large Language Models (LLMs), specifically focusing on custom tokenizers and fine-tuning for regional languages such as Sinhala. Beyond AI, Syntiox excels in high-performance system design using Rust to build multi-threaded networking tools and security scanners. It also maintains a strong focus on ethical hacking, vulnerability assessment, and the creation of intelligent automation bot ecosystems. Guided by the philosophy of building the future through collaborative innovation, Syntiox invites global developers to contribute through forks and pull requests.
+
+**සිංහල:**
+Syntiox යනු කෘතිම බුද්ධිය (AI) සහ සයිබර් ආරක්ෂණය (Cybersecurity) යන ක්ෂේත්‍රයන්හි නව නිපැයුම් සිදු කරන ප්‍රමුඛ පෙළේ විවෘත මූලාශ්‍ර පර්යේෂණ සහ සංවර්ධන සංවිධානයකි. මෙහි ප්‍රධාන මෙහෙවර වන්නේ සංකීර්ණ ගැටළු සඳහා ඉහළ කාර්ය සාධනයක් සහිත තාක්ෂණික විසඳුම් සහ බුද්ධිමත් පද්ධති නිර්මාණය කිරීමයි. විශේෂයෙන්ම සිංහල භාෂාව වැනි කලාපීය භාෂා සඳහා Large Language Models (LLMs) සහ custom tokenizers සංවර්ධනය කිරීම කෙරෙහි මෙය දැඩි අවධානයක් යොමු කරයි. මීට අමතරව, Rust භාෂාව භාවිතා කරමින් බහු-නූල් (multi-threaded) ජාලකරණ මෙවලම් සහ ආරක්ෂක ස්කෑනර් නිර්මාණය කිරීම හරහා ඉහළ කාර්ය සාධනයක් සහිත පද්ධති සැලසුම් කිරීමට Syntiox කටයුතු කරයි. සදාචාරාත්මක හැකින් (Ethical Hacking), දුර්වලතා විශ්ලේෂණය සහ බුද්ධිමත් ස්වයංක්‍රීය බොට් පද්ධති නිර්මාණය කිරීම මෙහි සෙසු ප්‍රධාන අංග වේ. සහයෝගී නවෝත්පාදනය හරහා අනාගතය ගොඩනැගීමේ දර්ශනය මත පදනම්ව, මෙය ලොව පුරා සිටින සංවර්ධකයින්ට තම දායකත්වය ලබා දීමට විවෘතව ආරාධනා කරයි.
+    `,
     link: "https://github.com/syntiox"
-  },
+},
   {
     id: 2,
     name: "Shalu_z Bot",
@@ -53,7 +57,21 @@ const projectsData = [
     description: "A secure WhatsApp session bridge designed for real-time server synchronization. It supports seamless connectivity via QR scans and pairing codes.",
     tech: ["Node.js", "Docker", "HTML", "CSS", "JavaScript"],
     link: "https://syntiox-sync.vercel.app"
-  }
+  },
+  {
+    id: 5,
+    name: "IRON BREAKER",
+    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop",
+    description: `
+**English:**
+IRON BREAKER is a high-performance, multi-threaded penetration testing and cybersecurity suite engineered entirely in Rust for maximum memory safety and execution speed. As a flagship security tool within the Syntiox ecosystem, it consolidates an extensive array of offensive security modules into a single, unified framework. Key capabilities include an ultra-fast asynchronous port scanner, a comprehensive web vulnerability scanner for detecting SQL injection and XSS, and a multi-threaded password cracker. The suite is further enhanced with a specialized Command and Control (C2) server module and an integrated AI analysis engine designed to interpret complex vulnerability reports and suggest remediation strategies. Built with the Tokio runtime and optimized for low-level system interaction, IRON BREAKER represents the next generation of intelligent, automated security auditing tools.
+
+**සිංහල:**
+IRON BREAKER යනු උපරිම මතක ආරක්ෂාව (memory safety) සහ ක්‍රියාකාරී වේගය ලබා ගැනීම සඳහා සම්පූර්ණයෙන්ම Rust භාෂාවෙන් නිර්මාණය කරන ලද, ඉහළ කාර්යසාධනයක් සහිත විනිවිද යාමේ පරීක්ෂණ (penetration testing) සහ සයිබර් ආරක්ෂණ මෙවලම් එකතුවකි. Syntiox තාක්ෂණික පද්ධතියේ ප්‍රමුඛතම ආරක්ෂක මෙවලමක් ලෙස, මෙය විවිධ සයිබර් ප්‍රහාරක මොඩියුල රාශියක් තනි පද්ධතියක් යටතට ගොනු කරයි. මෙහි ඇති ප්‍රධාන අංග අතර අතිශය වේගවත් asynchronous පෝට් ස්කෑනර් (port scanner), SQL injection සහ XSS වැනි දුර්වලතා හඳුනාගත හැකි වෙබ් ආරක්ෂණ ස්කෑනර් සහ බහු-නූල් (multi-threaded) පාස්වර්ඩ් ක්‍රැකර් පද්ධතියක් ඇතුළත් වේ. මීට අමතරව, විශේෂිත Command and Control (C2) සර්වර් මොඩියුලයක් සහ සංකීර්ණ ආරක්ෂක වාර්තා විශ්ලේෂණය කර විසඳුම් යෝජනා කළ හැකි AI පද්ධතියක්ද මෙහි අන්තර්ගත වේ. Tokio runtime භාවිතා කරමින් පද්ධතියේ පහළ මට්ටමේ (low-level) ක්‍රියාකාරිත්වයන් පවා පාලනය කළ හැකි ලෙස නිපදවා ඇති IRON BREAKER, බුද්ධිමත් සහ ස්වයංක්‍රීය ආරක්ෂක විගණන මෙවලම්වල මීළඟ පරම්පරාව නියෝජනය කරයි.
+    `,
+    tech: ["Rust", "Tokio", "AI", "Cybersecurity", "Multi-threading"],
+    link: "https://github.com/sh4lu-z/iron-breaker"
+}  
 ];
 
 const sidebarList = document.getElementById('sidebarList');
@@ -118,4 +136,5 @@ function showProjectDetails(project) {
 renderSidebar();
 
 showProjectDetails(projectsData[0]);
+
 
