@@ -16,9 +16,15 @@
     
     <aside class="sidebar">
       <div class="sidebar-header">
-  <a href="../" class="back-btn">
-    <i class="fas fa-arrow-left"></i> Back
-  </a>
+    <a href="/" id="dynamic-back-link" class="back-link">← Go Back</a>
+            
+            <script>
+                 if (document.referrer && document.referrer.includes(window.location.hostname)) {
+                     document.getElementById('dynamic-back-link').setAttribute('href', 'javascript:history.back()');
+                 } else {
+                     document.getElementById('dynamic-back-link').setAttribute('href', '/');
+                 }
+           </script>
   
   <div class="brand-wrapper">
     <img src="../images/logo.png" alt="sh4lu-z logo" class="brand-logo">
@@ -49,4 +55,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>
