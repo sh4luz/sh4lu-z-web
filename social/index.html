@@ -12,9 +12,15 @@
 
     <div class="container">
         <header class="header">
-            <a href="../index.html" class="back-btn">
-                <i class="fas fa-arrow-left"></i> Home
-            </a>
+            <a href="/" id="dynamic-back-link" class="back-link">← Go Back</a>
+            
+            <script>
+                 if (document.referrer && document.referrer.includes(window.location.hostname)) {
+                     document.getElementById('dynamic-back-link').setAttribute('href', 'javascript:history.back()');
+                 } else {
+                     document.getElementById('dynamic-back-link').setAttribute('href', '/');
+                 }
+           </script>
             <div class="brand-wrapper">
                 <img src="../images/logo.png" alt="logo" class="brand-logo">
                 <div class="brand-title">
@@ -34,4 +40,5 @@
 
     <script type="module" src="script.js"></script>
 </body>
+
 </html>
