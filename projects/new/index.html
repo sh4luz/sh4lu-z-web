@@ -33,41 +33,58 @@
             border-radius: 16px;
             padding: 30px;
             width: 100%;
-            max-width: 700px;
+            max-width: 900px; /* Editor එකට ලොකු ඉඩක් දෙන්න මේක පළල් කළා */
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
         .form-group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 0.9rem; }
+        label { display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 0.95rem; font-weight: 500;}
         
         input, textarea {
-            width: 100%; padding: 12px; background: #1f2937; border: 1px solid var(--border);
+            width: 100%; padding: 15px; background: #1f2937; border: 1px solid var(--border);
             border-radius: 8px; color: #fff; font-size: 1rem; box-sizing: border-box;
+            transition: border-color 0.3s ease;
         }
 
         input:focus, textarea:focus { border-color: var(--accent); outline: none; }
 
+        /* 🚀 Giant Markdown Editor Styles */
+        textarea#content {
+            min-height: 600px; /* පේළි 1000ක් උනත් ලේසියෙන් ලියන්න ලොකු ඉඩක් */
+            height: 65vh; 
+            font-family: 'Courier New', Courier, monospace; /* Markdown ලියන්න ලේසි වෙන්න */
+            font-size: 1.05rem;
+            line-height: 1.6;
+            resize: vertical;
+            background: #0d1117; /* ටිකක් වෙනස් Dark backgroud එකක් */
+        }
+
         /* Tech Preview Section */
         .tech-preview {
             display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;
-            padding: 10px; background: #0a0f1a; border-radius: 8px; min-height: 40px;
+            padding: 15px; background: #0a0f1a; border-radius: 8px; min-height: 45px;
+            border: 1px dashed var(--border);
         }
 
         .tech-badge {
-            display: flex; align-items: center; gap: 6px; padding: 5px 12px;
+            display: flex; align-items: center; gap: 6px; padding: 6px 14px;
             background: #111827; border: 1px solid var(--border); border-radius: 20px; font-size: 0.85rem;
         }
 
-        .tech-badge.missing { border-color: #ef4444; color: #ef4444; }
+        .tech-badge.new { border-color: #3b82f6; color: #3b82f6; } /* අලුත් ඒවා නිල් පාටින් පෙන්වයි */
         .tech-badge i { font-size: 1rem; }
 
         .submit-btn {
-            width: 100%; padding: 15px; background: var(--accent); color: #000;
-            border: none; border-radius: 8px; font-weight: 700; cursor: pointer;
+            width: 100%; padding: 18px; background: var(--accent); color: #000;
+            border: none; border-radius: 8px; font-weight: 700; font-size: 1.1rem; cursor: pointer;
             display: flex; justify-content: center; align-items: center; gap: 10px;
+            margin-top: 20px; transition: transform 0.2s;
         }
 
-        .message { margin-top: 20px; padding: 15px; border-radius: 8px; display: none; text-align: center; }
+        .submit-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
+        .submit-btn:disabled { background: #374151; color: #94a3b8; cursor: not-allowed; transform: none;}
+
+        .message { margin-top: 20px; padding: 15px; border-radius: 8px; display: none; text-align: center; font-weight: 500;}
         .success { background: rgba(39, 212, 148, 0.1); color: var(--accent); border: 1px solid var(--accent); }
         .error { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid #ef4444; }
     </style>
@@ -75,46 +92,48 @@
 <body>
 
 <div class="admin-container">
-    <h2 style="margin-top:0;">Add New <span>Project</span></h2>
+    <h2 style="margin-top:0; font-size: 2rem;">Add New <span>Project</span></h2>
+    <p style="color: var(--text-secondary); margin-bottom: 25px;">Secure Admin Panel & Markdown Editor</p>
     
     <form id="projectForm">
         <div class="form-group">
             <label>Project Name *</label>
-            <input type="text" id="name" required>
+            <input type="text" id="name" placeholder="E.g. CIPTER-MD Bot" required>
         </div>
 
         <div class="form-group">
-            <label>Image URL *</label>
-            <input type="text" id="image" required>
+            <label>Image URL (Raw GitHub Link) *</label>
+            <input type="text" id="image" placeholder="https://raw.githubusercontent.com/..." required>
         </div>
 
         <div class="form-group">
             <label>Tech Stack (Comma separated) *</label>
-            <input type="text" id="techInput" placeholder="React, Node.js, Python..." required>
+            <input type="text" id="techInput" placeholder="Node.js, Python, MongoDB..." required>
             <div class="tech-preview" id="techPreview">
-                </div>
-            <p id="missingWarning" style="color:#ef4444; font-size:0.8rem; display:none; margin-top:5px;">
-                <i class="fas fa-exclamation-circle"></i> සමහර Tech අපේ සිස්ටම් එකේ නැහැ. ඒවට Icons පේන්නේ නැති වෙයි.
+                <span style="color: var(--text-secondary); font-size: 0.9rem;">Type to see preview...</span>
+            </div>
+            <p id="missingWarning" style="color:#3b82f6; font-size:0.85rem; display:none; margin-top:8px;">
+                <i class="fas fa-info-circle"></i> නිල් පාටින් පෙන්වන්නේ script.js එකේ නැති අලුත් Tech! ඒවා අවුලක් නැතුව Publish කරන්න පුළුවන්.
             </p>
         </div>
 
         <div class="form-group">
-            <label>GitHub/Live Link</label>
-            <input type="text" id="link">
+            <label>GitHub / Live Link</label>
+            <input type="text" id="link" placeholder="https://github.com/sh4lu-z/...">
         </div>
 
         <div class="form-group">
-            <label>Description (Markdown) *</label>
-            <textarea id="content" required></textarea>
+            <label>Description (Markdown Editor) *</label>
+            <textarea id="content" placeholder="# මගේ අලුත් වැඩේ...&#10;&#10;මෙතනට ඔයාගේ විස්තරය Markdown වලින් ලියන්න.&#10;පේළි 1000ක් වුණත් අවුලක් නෑ!" required></textarea>
         </div>
 
         <div class="form-group">
             <label>Admin Password *</label>
-            <input type="password" id="password" required>
+            <input type="password" id="password" placeholder="Enter your secret password" required>
         </div>
 
         <button type="submit" class="submit-btn" id="submitBtn">
-            <i class="fas fa-paper-plane"></i> Publish Project
+            <i class="fas fa-rocket"></i> Publish Project to GitHub
         </button>
     </form>
 
@@ -122,33 +141,49 @@
 </div>
 
 <script>
-    // දැනට අපේ script.js එකේ තියෙන ටික (මෙතනින් තමයි චෙක් කරන්නේ)
-    const knownTech = [
-        { name: "JavaScript", icon: "fab fa-js", color: "text-yellow-400" },
-        { name: "Node.js", icon: "fab fa-node-js", color: "text-green-500" },
-        { name: "Python", icon: "fab fa-python", color: "text-blue-400" },
-        { name: "React", icon: "fab fa-react", color: "text-cyan-500" },
-        { name: "HTML5", icon: "fab fa-html5", color: "text-orange-500" },
-        { name: "CSS3", icon: "fab fa-css3-alt", color: "text-blue-400" },
-        { name: "Rust", icon: "fab fa-rust", color: "text-orange-500" },
-        { name: "LLMs & AI", icon: "fas fa-robot", color: "text-purple-400" }
-        // තව තියෙන ඒවා මෙතනට දාගන්න මචන්
-    ];
+    let knownTech = [];
+
+    // 1. පරණ script.js එක කියවලා techStack එක හොරකම් කරනවා (Auto Fetch)
+    async function loadTechStack() {
+        try {
+            // අපි ඉන්නේ /projects/new/ වල නිසා ../script.js වලින් ගන්නවා
+            const response = await fetch('../script.js');
+            const jsText = await response.text();
+            
+            // Regex එකෙන් const techStack = [...] කෑල්ල හොයාගන්නවා
+            const match = jsText.match(/const\s+techStack\s*=\s*(\[[\s\S]*?\]);/);
+            
+            if (match && match[1]) {
+                // String එක Array එකක් බවට පත් කරනවා
+                knownTech = new Function('return ' + match[1])();
+            }
+        } catch (error) {
+            console.error("Failed to auto-load techStack from script.js:", error);
+        }
+    }
+
+    // පිටුව ලෝඩ් වෙද්දීම ඒක ගන්නවා
+    loadTechStack();
 
     const techInput = document.getElementById('techInput');
     const techPreview = document.getElementById('techPreview');
     const missingWarning = document.getElementById('missingWarning');
 
-    // Live Tech Preview Function
+    // 2. Live Tech Preview Function
     techInput.addEventListener('input', () => {
         const inputVal = techInput.value;
         const techs = inputVal.split(',').map(t => t.trim()).filter(t => t !== "");
         
+        if(techs.length === 0) {
+            techPreview.innerHTML = '<span style="color: var(--text-secondary); font-size: 0.9rem;">Type to see preview...</span>';
+            missingWarning.style.display = 'none';
+            return;
+        }
+
         techPreview.innerHTML = '';
         let hasMissing = false;
 
         techs.forEach(t => {
-            // Case-insensitive චෙක් කිරීම (.toLowerCase())
             const match = knownTech.find(kt => kt.name.toLowerCase() === t.toLowerCase());
             
             const badge = document.createElement('div');
@@ -156,8 +191,9 @@
                 badge.className = 'tech-badge';
                 badge.innerHTML = `<i class="${match.icon} ${match.color}"></i> ${match.name}`;
             } else {
-                badge.className = 'tech-badge missing';
-                badge.innerHTML = `<i class="fas fa-question-circle"></i> ${t}`;
+                // script.js එකේ නැති අලුත් ඒවට නිල් පාට දානවා (Add කරන්න පුළුවන්)
+                badge.className = 'tech-badge new';
+                badge.innerHTML = `<i class="fas fa-plus-circle"></i> ${t}`;
                 hasMissing = true;
             }
             techPreview.appendChild(badge);
@@ -166,7 +202,7 @@
         missingWarning.style.display = hasMissing ? 'block' : 'none';
     });
 
-    // Form Submit Logic
+    // 3. Form Submit Logic
     document.getElementById('projectForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const submitBtn = document.getElementById('submitBtn');
@@ -198,20 +234,21 @@
             
             if (res.ok) {
                 messageBox.className = 'message success';
-                messageBox.innerHTML = result.message;
+                messageBox.innerHTML = `<i class="fas fa-check-circle"></i> ${result.message}`;
                 document.getElementById('projectForm').reset();
-                techPreview.innerHTML = '';
+                techPreview.innerHTML = '<span style="color: var(--text-secondary); font-size: 0.9rem;">Type to see preview...</span>';
+                missingWarning.style.display = 'none';
             } else {
                 messageBox.className = 'message error';
-                messageBox.innerHTML = result.error;
+                messageBox.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${result.error}`;
             }
         } catch (err) {
             messageBox.style.display = 'block';
             messageBox.className = 'message error';
-            messageBox.innerHTML = "Network Error!";
+            messageBox.innerHTML = `<i class="fas fa-wifi"></i> Network Error! Check your connection.`;
         } finally {
             submitBtn.disabled = false;
-            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Publish Project';
+            submitBtn.innerHTML = '<i class="fas fa-rocket"></i> Publish Project to GitHub';
         }
     });
 </script>
