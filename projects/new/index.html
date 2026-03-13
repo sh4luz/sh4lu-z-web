@@ -25,239 +25,196 @@
             padding: 40px 20px;
             display: flex;
             justify-content: center;
-            min-height: 100vh;
         }
 
         .admin-container {
             background-color: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 40px;
+            padding: 30px;
             width: 100%;
-            max-width: 650px;
+            max-width: 700px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
-        .admin-header {
-            text-align: center;
-            margin-bottom: 30px;
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 0.9rem; }
+        
+        input, textarea {
+            width: 100%; padding: 12px; background: #1f2937; border: 1px solid var(--border);
+            border-radius: 8px; color: #fff; font-size: 1rem; box-sizing: border-box;
         }
 
-        .admin-header h1 {
-            margin: 0;
-            font-size: 2rem;
-            color: var(--text-primary);
+        input:focus, textarea:focus { border-color: var(--accent); outline: none; }
+
+        /* Tech Preview Section */
+        .tech-preview {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;
+            padding: 10px; background: #0a0f1a; border-radius: 8px; min-height: 40px;
         }
 
-        .admin-header span {
-            color: var(--accent);
+        .tech-badge {
+            display: flex; align-items: center; gap: 6px; padding: 5px 12px;
+            background: #111827; border: 1px solid var(--border); border-radius: 20px; font-size: 0.85rem;
         }
 
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: var(--text-secondary);
-            font-weight: 500;
-            font-size: 0.95rem;
-        }
-
-        input[type="text"],
-        input[type="password"],
-        textarea {
-            width: 100%;
-            padding: 12px 15px;
-            background-color: #1f2937;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--text-primary);
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-            box-sizing: border-box;
-            transition: all 0.3s ease;
-        }
-
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 2px rgba(39, 212, 148, 0.2);
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        .help-text {
-            font-size: 0.8rem;
-            color: #6b7280;
-            margin-top: 5px;
-            display: block;
-        }
+        .tech-badge.missing { border-color: #ef4444; color: #ef4444; }
+        .tech-badge i { font-size: 1rem; }
 
         .submit-btn {
-            width: 100%;
-            padding: 15px;
-            background-color: var(--accent);
-            color: #000;
-            border: none;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
+            width: 100%; padding: 15px; background: var(--accent); color: #000;
+            border: none; border-radius: 8px; font-weight: 700; cursor: pointer;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
         }
 
-        .submit-btn:hover {
-            background-color: var(--accent-hover);
-            transform: translateY(-2px);
-        }
-
-        .submit-btn:disabled {
-            background-color: #374151;
-            color: #94a3b8;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .message {
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 8px;
-            text-align: center;
-            font-weight: 500;
-            display: none;
-        }
-
-        .message.success {
-            background-color: rgba(39, 212, 148, 0.1);
-            color: var(--accent);
-            border: 1px solid var(--accent);
-        }
-
-        .message.error {
-            background-color: rgba(239, 68, 68, 0.1);
-            color: #ef4444;
-            border: 1px solid #ef4444;
-        }
+        .message { margin-top: 20px; padding: 15px; border-radius: 8px; display: none; text-align: center; }
+        .success { background: rgba(39, 212, 148, 0.1); color: var(--accent); border: 1px solid var(--accent); }
+        .error { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid #ef4444; }
     </style>
 </head>
 <body>
 
-    <div class="admin-container">
-        <div class="admin-header">
-            <h1>Add New <span>Project</span></h1>
-            <p style="color: var(--text-secondary); margin-top: 10px; font-size: 0.9rem;">Secure Admin Panel</p>
+<div class="admin-container">
+    <h2 style="margin-top:0;">Add New <span>Project</span></h2>
+    
+    <form id="projectForm">
+        <div class="form-group">
+            <label>Project Name *</label>
+            <input type="text" id="name" required>
         </div>
 
-        <form id="projectForm">
-            <div class="form-group">
-                <label for="name">Project Name <span style="color: #ef4444;">*</span></label>
-                <input type="text" id="name" placeholder="E.g: My Awesome Website" required>
-            </div>
+        <div class="form-group">
+            <label>Image URL *</label>
+            <input type="text" id="image" required>
+        </div>
 
-            <div class="form-group">
-                <label for="image">Image URL <span style="color: #ef4444;">*</span></label>
-                <input type="text" id="image" placeholder="https://link-to-your-image.jpg" required>
-            </div>
+        <div class="form-group">
+            <label>Tech Stack (Comma separated) *</label>
+            <input type="text" id="techInput" placeholder="React, Node.js, Python..." required>
+            <div class="tech-preview" id="techPreview">
+                </div>
+            <p id="missingWarning" style="color:#ef4444; font-size:0.8rem; display:none; margin-top:5px;">
+                <i class="fas fa-exclamation-circle"></i> සමහර Tech අපේ සිස්ටම් එකේ නැහැ. ඒවට Icons පේන්නේ නැති වෙයි.
+            </p>
+        </div>
 
-            <div class="form-group">
-                <label for="tech">Tech Stack <span style="color: #ef4444;">*</span></label>
-                <input type="text" id="tech" placeholder="JavaScript, Node.js, React" required>
-                <span class="help-text">තාක්ෂණයන් කොමා (,) එකකින් වෙන් කරලා ලියන්න.</span>
-            </div>
+        <div class="form-group">
+            <label>GitHub/Live Link</label>
+            <input type="text" id="link">
+        </div>
 
-            <div class="form-group">
-                <label for="link">Live Demo / GitHub Link</label>
-                <input type="text" id="link" placeholder="https://github.com/sh4lu-z/...">
-            </div>
+        <div class="form-group">
+            <label>Description (Markdown) *</label>
+            <textarea id="content" required></textarea>
+        </div>
 
-            <div class="form-group">
-                <label for="content">Project Description (Markdown) <span style="color: #ef4444;">*</span></label>
-                <textarea id="content" placeholder="# මගේ අලුත් වැඩේ...&#10;&#10;මෙතනට ඔයාගේ විස්තරය Markdown වලින් ලියන්න." required></textarea>
-            </div>
+        <div class="form-group">
+            <label>Admin Password *</label>
+            <input type="password" id="password" required>
+        </div>
 
-            <div class="form-group">
-                <label for="password">Admin Password <span style="color: #ef4444;">*</span></label>
-                <input type="password" id="password" placeholder="Enter your secret password" required>
-            </div>
+        <button type="submit" class="submit-btn" id="submitBtn">
+            <i class="fas fa-paper-plane"></i> Publish Project
+        </button>
+    </form>
 
-            <button type="submit" class="submit-btn" id="submitBtn">
-                <i class="fas fa-rocket"></i> Publish Project
-            </button>
-        </form>
+    <div id="messageBox" class="message"></div>
+</div>
 
-        <div id="messageBox" class="message"></div>
-    </div>
+<script>
+    // දැනට අපේ script.js එකේ තියෙන ටික (මෙතනින් තමයි චෙක් කරන්නේ)
+    const knownTech = [
+        { name: "JavaScript", icon: "fab fa-js", color: "text-yellow-400" },
+        { name: "Node.js", icon: "fab fa-node-js", color: "text-green-500" },
+        { name: "Python", icon: "fab fa-python", color: "text-blue-400" },
+        { name: "React", icon: "fab fa-react", color: "text-cyan-500" },
+        { name: "HTML5", icon: "fab fa-html5", color: "text-orange-500" },
+        { name: "CSS3", icon: "fab fa-css3-alt", color: "text-blue-400" },
+        { name: "Rust", icon: "fab fa-rust", color: "text-orange-500" },
+        { name: "LLMs & AI", icon: "fas fa-robot", color: "text-purple-400" }
+        // තව තියෙන ඒවා මෙතනට දාගන්න මචන්
+    ];
 
-    <script>
-        document.getElementById('projectForm').addEventListener('submit', async (e) => {
-            e.preventDefault(); // පිටුව Refresh වෙන එක නවත්තනවා
+    const techInput = document.getElementById('techInput');
+    const techPreview = document.getElementById('techPreview');
+    const missingWarning = document.getElementById('missingWarning');
 
-            const submitBtn = document.getElementById('submitBtn');
-            const messageBox = document.getElementById('messageBox');
+    // Live Tech Preview Function
+    techInput.addEventListener('input', () => {
+        const inputVal = techInput.value;
+        const techs = inputVal.split(',').map(t => t.trim()).filter(t => t !== "");
+        
+        techPreview.innerHTML = '';
+        let hasMissing = false;
+
+        techs.forEach(t => {
+            // Case-insensitive චෙක් කිරීම (.toLowerCase())
+            const match = knownTech.find(kt => kt.name.toLowerCase() === t.toLowerCase());
             
-            // Button එකේ loading තත්වය පෙන්වීම
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Publishing...';
-            messageBox.style.display = 'none';
-            messageBox.className = 'message';
-
-            // Form එකේ තියෙන දත්ත ටික එකතු කරගැනීම
-            const techInput = document.getElementById('tech').value;
-            // කොමා වලින් වෙන් කරලා, ඉස්සරහ පස්සෙ තියෙන හිඩැස් අයින් කරලා Array එකක් හදාගන්නවා
-            const techArray = techInput.split(',').map(item => item.trim()).filter(item => item !== "");
-
-            const payload = {
-                name: document.getElementById('name').value,
-                image: document.getElementById('image').value,
-                tech: techArray,
-                link: document.getElementById('link').value,
-                content: document.getElementById('content').value,
-                password: document.getElementById('password').value
-            };
-
-            try {
-                // Vercel එකේ තියෙන අපේ API එකට (api/projects.js) දත්ත යැවීම
-                const response = await fetch('/api/projects', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(payload)
-                });
-
-                const result = await response.json();
-
-                messageBox.style.display = 'block';
-
-                if (response.ok) {
-                    // සාර්ථක වුණොත් කොළ පාටින් මැසේජ් එක පෙන්වනවා
-                    messageBox.classList.add('success');
-                    messageBox.innerHTML = `<i class="fas fa-check-circle"></i> ${result.message}`;
-                    document.getElementById('projectForm').reset(); // Form එක හිස් කරනවා
-                } else {
-                    // Password වැරදි නම් හරි වෙන අවුලක් නම් රතු පාටින් පෙන්වනවා
-                    messageBox.classList.add('error');
-                    messageBox.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${result.error}`;
-                }
-            } catch (error) {
-                messageBox.style.display = 'block';
-                messageBox.classList.add('error');
-                messageBox.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Network Error! ඉන්ටර්නෙට් එක චෙක් කරන්න.`;
-            } finally {
-                // Button එක ආපහු පරණ තත්වෙට පත් කිරීම
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fas fa-rocket"></i> Publish Project';
+            const badge = document.createElement('div');
+            if (match) {
+                badge.className = 'tech-badge';
+                badge.innerHTML = `<i class="${match.icon} ${match.color}"></i> ${match.name}`;
+            } else {
+                badge.className = 'tech-badge missing';
+                badge.innerHTML = `<i class="fas fa-question-circle"></i> ${t}`;
+                hasMissing = true;
             }
+            techPreview.appendChild(badge);
         });
-    </script>
+
+        missingWarning.style.display = hasMissing ? 'block' : 'none';
+    });
+
+    // Form Submit Logic
+    document.getElementById('projectForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitBtn');
+        const messageBox = document.getElementById('messageBox');
+        
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Publishing...';
+
+        const techs = techInput.value.split(',').map(t => t.trim()).filter(t => t !== "");
+
+        const payload = {
+            name: document.getElementById('name').value,
+            image: document.getElementById('image').value,
+            tech: techs,
+            link: document.getElementById('link').value,
+            content: document.getElementById('content').value,
+            password: document.getElementById('password').value
+        };
+
+        try {
+            const res = await fetch('/api/projects', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await res.json();
+            messageBox.style.display = 'block';
+            
+            if (res.ok) {
+                messageBox.className = 'message success';
+                messageBox.innerHTML = result.message;
+                document.getElementById('projectForm').reset();
+                techPreview.innerHTML = '';
+            } else {
+                messageBox.className = 'message error';
+                messageBox.innerHTML = result.error;
+            }
+        } catch (err) {
+            messageBox.style.display = 'block';
+            messageBox.className = 'message error';
+            messageBox.innerHTML = "Network Error!";
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Publish Project';
+        }
+    });
+</script>
+
 </body>
 </html>
