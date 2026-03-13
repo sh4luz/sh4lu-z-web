@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Project - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #000000;
+            --bg-card: #111827;
+            --accent: #27d494;
+            --accent-hover: #1fb981;
+            --border: #1f2937;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 650px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .admin-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .admin-header h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: var(--text-primary);
+        }
+
+        .admin-header span {
+            color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #1f2937;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(39, 212, 148, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .help-text {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            background-color: #374151;
+            color: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .message.success {
+            background-color: rgba(39, 212, 148, 0.1);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .message.error {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid #ef4444;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>Add New <span>Project</span></h1>
+            <p style="color: var(--text-secondary); margin-top: 10px; font-size: 0.9rem;">Secure Admin Panel</p>
+        </div>
+
+        <form id="projectForm">
+            <div class="form-group">
+                <label for="name">Project Name <span style="color: #ef4444;">*</span></label>
+                <input type="text" id="name" placeholder="E.g: My Awesome Website" required>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Image URL <span style="color: #ef4444;">*</span></label>
+                <input type="text" id="image" placeholder="https://link-to-your-image.jpg" required>
+            </div>
+
+            <div class="form-group">
+                <label for="tech">Tech Stack <span style="color: #ef4444;">*</span></label>
+                <input type="text" id="tech" placeholder="JavaScript, Node.js, React" required>
+                <span class="help-text">තාක්ෂණයන් කොමා (,) එකකින් වෙන් කරලා ලියන්න.</span>
+            </div>
+
+            <div class="form-group">
+                <label for="link">Live Demo / GitHub Link</label>
+                <input type="text" id="link" placeholder="https://github.com/sh4lu-z/...">
+            </div>
+
+            <div class="form-group">
+                <label for="content">Project Description (Markdown) <span style="color: #ef4444;">*</span></label>
+                <textarea id="content" placeholder="# මගේ අලුත් වැඩේ...&#10;&#10;මෙතනට ඔයාගේ විස්තරය Markdown වලින් ලියන්න." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Admin Password <span style="color: #ef4444;">*</span></label>
+                <input type="password" id="password" placeholder="Enter your secret password" required>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <i class="fas fa-rocket"></i> Publish Project
+            </button>
+        </form>
+
+        <div id="messageBox" class="message"></div>
+    </div>
+
+    <script>
+        document.getElementById('projectForm').addEventListener('submit', async (e) => {
+            e.preventDefault(); // පිටුව Refresh වෙන එක නවත්තනවා
+
+            const submitBtn = document.getElementById('submitBtn');
+            const messageBox = document.getElementById('messageBox');
+            
+            // Button එකේ loading තත්වය පෙන්වීම
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Publishing...';
+            messageBox.style.display = 'none';
+            messageBox.className = 'message';
+
+            // Form එකේ තියෙන දත්ත ටික එකතු කරගැනීම
+            const techInput = document.getElementById('tech').value;
+            // කොමා වලින් වෙන් කරලා, ඉස්සරහ පස්සෙ තියෙන හිඩැස් අයින් කරලා Array එකක් හදාගන්නවා
+            const techArray = techInput.split(',').map(item => item.trim()).filter(item => item !== "");
+
+            const payload = {
+                name: document.getElementById('name').value,
+                image: document.getElementById('image').value,
+                tech: techArray,
+                link: document.getElementById('link').value,
+                content: document.getElementById('content').value,
+                password: document.getElementById('password').value
+            };
+
+            try {
+                // Vercel එකේ තියෙන අපේ API එකට (api/projects.js) දත්ත යැවීම
+                const response = await fetch('/api/projects', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                messageBox.style.display = 'block';
+
+                if (response.ok) {
+                    // සාර්ථක වුණොත් කොළ පාටින් මැසේජ් එක පෙන්වනවා
+                    messageBox.classList.add('success');
+                    messageBox.innerHTML = `<i class="fas fa-check-circle"></i> ${result.message}`;
+                    document.getElementById('projectForm').reset(); // Form එක හිස් කරනවා
+                } else {
+                    // Password වැරදි නම් හරි වෙන අවුලක් නම් රතු පාටින් පෙන්වනවා
+                    messageBox.classList.add('error');
+                    messageBox.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${result.error}`;
+                }
+            } catch (error) {
+                messageBox.style.display = 'block';
+                messageBox.classList.add('error');
+                messageBox.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Network Error! ඉන්ටර්නෙට් එක චෙක් කරන්න.`;
+            } finally {
+                // Button එක ආපහු පරණ තත්වෙට පත් කිරීම
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-rocket"></i> Publish Project';
+            }
+        });
+    </script>
+</body>
+</html>
