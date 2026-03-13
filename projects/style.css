@@ -55,12 +55,12 @@ body {
 }
 
 .brand-logo {
-  width: 85px;  /* කලින් 50px තිබ්බ එක ලොකු කළා */
-  height: 85px; /* කලින් 50px තිබ්බ එක ලොකු කළා */
+  width: 85px; 
+  height: 85px; 
   border-radius: 6px;
   object-fit: cover;
-  border: none; /* ෆ්‍රේම් (border) එක සම්පූර්ණයෙන්ම අයින් කළා */
-  margin-bottom: 5px; /* මාතෘකාව ළඟටම ඇලෙන්නේ නැති වෙන්න පොඩි ඉඩක් දුන්නා */
+  border: none;
+  margin-bottom: 5px; 
 }
 
 .brand-title h1 {
@@ -147,14 +147,14 @@ body {
 }
 
 .project-image {
-  /* පින්තූරේ නියම පළල සහ උස ගන්න මේවා auto කරන්න */
+
   width: auto;
   height: auto;
   
-  /* පින්තූරේ තිරයට වඩා ලොකු වුණොත් විතරක් තිරයේ ගානට පොඩි වෙන්න මේක දාන්න */
+
   max-width: 100%;
   
-  /* පින්තූරේ ඇදෙන්නේ නැතිව නියම හැඩය තියාගන්න */
+
   object-fit: contain; 
   
   border-radius: 16px;
@@ -162,7 +162,7 @@ body {
   margin-bottom: 30px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   
-  /* පින්තූරේ මැදට ගන්න ඕන නම් මේක පාවිච්චි කරන්න */
+
   display: block;
   margin-left: auto;
   margin-right: auto;
@@ -204,7 +204,7 @@ body {
   margin-bottom: 40px;
 }
 
-/* Description එක ඇතුලේ ලින්ක් වලට Style */
+
 .project-desc a {
   color: var(--accent);
   text-decoration: none;
@@ -246,7 +246,7 @@ body {
   background-color: var(--bg-main);
 }
 
-/* --- Tailwind Color Utilities (ඔයා දුන්න Colors සඳහා) --- */
+/*Tailwind Color Utilities*/
 .text-yellow-400 { color: #facc15; }
 .text-green-500 { color: #22c55e; }
 .text-blue-400 { color: #60a5fa; }
@@ -261,7 +261,7 @@ body {
 .text-cyan-500 { color: #06b6d4; }
 .text-gray-300 { color: #d1d5db; }
 
-/* --- Mobile Responsive (< 850px) --- */
+/* Mobile Responsive */
 @media (max-width: 850px) {
   .app-layout {
     flex-direction: column;
@@ -297,7 +297,7 @@ body {
     background-color: rgba(39, 212, 148, 0.15);
   }
 
-  .project-item i { display: none; } /* Mobile එකේ ඊතලය අයින් කළා ඉඩ ඉතුරු කරන්න */
+  .project-item i { display: none; } 
 
   .main-content {
     margin-left: 0;
@@ -330,10 +330,9 @@ body {
 
 .back-btn:hover {
   color: var(--accent);
-  transform: translateX(-5px); /* Hover කරද්දි පොඩ්ඩක් වමට යනවා */
+  transform: translateX(-5px); 
 }
 
-/* Sidebar header එකේ items උඩ ඉඳන් පල්ලෙහාට (Column) හදන්න මේකත් update කරන්න */
 .sidebar-header {
   display: flex;
   flex-direction: column;
@@ -348,17 +347,17 @@ body {
     justify-content: center;
     width: 45px;
     height: 45px;
-    background-color: #161b22; /* පේජ් එකට වඩා පොඩ්ඩක් තද පාටක් */
-    color: #4ade80; /* ඔයාගේ Mint Green පාට */
-    border-radius: 50%; /* රවුම් බටන් එකක් */
+    background-color: #161b22; 
+    color: #4ade80; 
+    border-radius: 50%; 
     text-decoration: none;
     font-size: 1.2rem;
     transition: all 0.3s ease;
     border: 1px solid #30363d;
-    margin-bottom: 30px; /* පල්ලෙහයින් තියෙන Content එකට ඉඩ තියන්න */
+    margin-bottom: 30px; 
 }
 
-/* Mouse එක උඩට ගියාම වෙනස් වෙන විදිහ */
+
 .back-icon-btn:hover {
     background-color: #4ade80;
     color: #05070a; /* Background එකේ කළු පාට */
