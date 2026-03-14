@@ -54,13 +54,5 @@ We welcome developers, researchers, and tech enthusiasts! Here is how you can ge
 
 > *"Open source is not about code, it's about community."*
 
----
-
-<div align="center">
-
-
-  <sub>© 2026 Syntiox Organization. All Rights Reserved.</sub>
-
-</div>
 
 
