@@ -3,6 +3,7 @@ package handler
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/url"
 	"os"
@@ -68,25 +69,28 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	var user GitHubUser
 	json.NewDecoder(resUser.Body).Decode(&user)
 
-	// ---------------------------------------------------------
-	// --- FIREBASE කොටස (Fix කළ කොටස) ---
-	// ---------------------------------------------------------
+	// --- FIREBASE Fixes ---
 	ctx := context.Background()
 	
+	// Vercel එකේ Newlines handle කිරීම
 	rawCreds := os.Getenv("FIREBASE_CREDENTIALS")
 	firebaseCreds := strings.ReplaceAll(rawCreds, "\\n", "\n")
 
-	// 1. JSON එක අස්සේ තියෙන Project ID එක අපේ කෝඩ් එකෙන් හොයාගන්නවා
+	// JSON එක හරියටම Parse වෙනවද බලනවා
 	var credsMap map[string]interface{}
-	json.Unmarshal([]byte(firebaseCreds), &credsMap)
+	err = json.Unmarshal([]byte(firebaseCreds), &credsMap)
+	if err != nil {
+		// මෙතනදී JSON එකේ තියෙන ඇත්තම අවුල පෙන්නයි
+		http.Error(w, fmt.Sprintf("JSON Parsing Error: %v. Please check Vercel Env Variable.", err), http.StatusInternalServerError)
+		return
+	}
 	
 	projectID, ok := credsMap["project_id"].(string)
 	if !ok || projectID == "" {
-		http.Error(w, "Error: Vercel එකේ FIREBASE_CREDENTIALS හරියට සේව් වෙලා නැහැ!", http.StatusInternalServerError)
+		http.Error(w, "Error: project_id not found in JSON. Check your credentials.", http.StatusInternalServerError)
 		return
 	}
 
-	// 2. ඒ හොයාගත්ත Project ID එක Firebase එකට බලෙන්ම දෙනවා
 	config := &firebase.Config{ProjectID: projectID}
 	opt := option.WithCredentialsJSON([]byte(firebaseCreds))
 
