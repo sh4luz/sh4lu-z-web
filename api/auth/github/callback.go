@@ -68,14 +68,29 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	var user GitHubUser
 	json.NewDecoder(resUser.Body).Decode(&user)
 
-	// --- FIREBASE කොටස ---
+	// ---------------------------------------------------------
+	// --- FIREBASE කොටස (Fix කළ කොටස) ---
+	// ---------------------------------------------------------
 	ctx := context.Background()
 	
-	// Vercel එකේ සමහර වෙලාවට එන Newline අවුල හදනවා
-	firebaseCreds := strings.ReplaceAll(os.Getenv("FIREBASE_CREDENTIALS"), "\\n", "\n")
+	rawCreds := os.Getenv("FIREBASE_CREDENTIALS")
+	firebaseCreds := strings.ReplaceAll(rawCreds, "\\n", "\n")
 
+	// 1. JSON එක අස්සේ තියෙන Project ID එක අපේ කෝඩ් එකෙන් හොයාගන්නවා
+	var credsMap map[string]interface{}
+	json.Unmarshal([]byte(firebaseCreds), &credsMap)
+	
+	projectID, ok := credsMap["project_id"].(string)
+	if !ok || projectID == "" {
+		http.Error(w, "Error: Vercel එකේ FIREBASE_CREDENTIALS හරියට සේව් වෙලා නැහැ!", http.StatusInternalServerError)
+		return
+	}
+
+	// 2. ඒ හොයාගත්ත Project ID එක Firebase එකට බලෙන්ම දෙනවා
+	config := &firebase.Config{ProjectID: projectID}
 	opt := option.WithCredentialsJSON([]byte(firebaseCreds))
-	app, err := firebase.NewApp(ctx, nil, opt)
+
+	app, err := firebase.NewApp(ctx, config, opt)
 	if err != nil {
 		http.Error(w, "Firebase Setup Error: "+err.Error(), http.StatusInternalServerError)
 		return
@@ -97,7 +112,6 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 		"last_login": time.Now(),
 	})
 	
-	// මෙතන තමයි අපි ඇත්තම එරර් එක අල්ලන්නේ!
 	if err != nil {
 		http.Error(w, "Database Save Error: "+err.Error(), http.StatusInternalServerError)
 		return
