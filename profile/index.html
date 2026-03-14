@@ -68,16 +68,26 @@
             document.getElementById("profile-avatar").src = avatar;
         };
 
-        function saveData() {
-            const newName = document.getElementById("input-name").value;
-            const newPhone = document.getElementById("input-phone").value;
-            
-            // දැනට Cookie එකේ නම Update කරමු
-            document.cookie = "user_name=" + newName + "; path=/; max-age=" + (3600 * 24 * 7);
-            
-            alert("Profile Updated locally! (Firebase saving coming next)");
-            window.location.reload();
-        }
+        async function saveData() {
+    const newName = document.getElementById("input-name").value;
+    const newPhone = document.getElementById("input-phone").value;
+    const userId = getCookie("user_id");
+
+    const response = await fetch('/api/user/update', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: userId, name: newName, phone: newPhone })
+    });
+
+    if (response.ok) {
+        // Cookie එකත් අප්ඩේට් කරමු Navbar එකේ නම පේන්න
+        document.cookie = "user_name=" + newName + "; path=/; max-age=" + (3600 * 24 * 7);
+        alert("Profile updated in Firebase successfully!");
+        window.location.reload();
+    } else {
+        alert("Update failed! Try again.");
+    }
+}
 
         function logout() {
             document.cookie = "user_name=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
