@@ -299,15 +299,12 @@ body {
     cursor: not-allowed !important;
 }
 
-/* ටික් එක නැතුව එබුවම ඇතුළෙ තියෙන button එක රතු පාට වෙන්න */
-.error-red button {
-    color: red !important;
-    border: 1px solid red !important;
-    transition: 0.3s ease;
-}
-
-/* ටික් එක නැතුව එබුවම Terms text එක රතු පාට වෙන්න */
+/* ටික් එක නැතුව එබුවම Terms text එක විතරක් රතු පාට වෙන්න */
 .error-red {
     color: red !important;
     transition: 0.3s ease;
+}
+
+.error-red a {
+    color: red !important;
 }
