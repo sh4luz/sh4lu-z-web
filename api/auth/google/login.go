@@ -8,8 +8,8 @@ import (
 
 func Handler(w http.ResponseWriter, r *http.Request) {
 	clientID := os.Getenv("GOOGLE_CLIENT_ID")
-	// මතක ඇතුව ඔයා Google Cloud එකේ දුන්න Redirect URI එකම මෙතනට දෙන්න
-	redirectURI := "https://sh4lu-z-web.vercel.app/api/auth/google/callback"
+
+	redirectURI := "https://sh4lu-z.vercel.app/api/auth/google/callback"
 	
 	authURL := "https://accounts.google.com/o/oauth2/v2/auth?" +
 		"client_id=" + clientID +
