@@ -1,10 +1,9 @@
 {
   "cleanUrls": true,
   "trailingSlash": true,
-  "builds": [
-    {
-      "src": "api/**/*.rs",
-      "use": "@vercel/rust"
+  "functions": {
+    "api/**/*.rs": {
+      "runtime": "vercel-rust@latest"
     }
-  ]
+  }
 }
