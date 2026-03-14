@@ -2,14 +2,12 @@ package handler
 
 import (
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"net/url"
 	"os"
 	"strings"
 )
 
-// දත්ත ගන්න Structures (Rust වල වගේමයි, හැබැයි සරලයි)
 type TokenResponse struct {
 	AccessToken string `json:"access_token"`
 }
@@ -55,7 +53,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	// 3. Token එක දීලා User විස්තර ඉල්ලනවා
 	reqUser, _ := http.NewRequest("GET", "https://api.github.com/user", nil)
 	reqUser.Header.Set("Authorization", "Bearer "+tokenRes.AccessToken)
-	reqUser.Header.Set("User-Agent", "sh4lu-z-app") // GitHub අනිවාර්යයෙන් ඉල්ලනවා
+	reqUser.Header.Set("User-Agent", "sh4lu-z-app") 
 
 	resUser, err := client.Do(reqUser)
 	if err != nil {
