@@ -12,9 +12,9 @@ serde_json = "1.0"
 url = "2.5"
 
 [[bin]]
-name = "github-auth"
+name = "gh_login"  # Binary නම වෙනස් (Unique)
 path = "api/auth/github/index.rs"
 
 [[bin]]
-name = "github-callback"
-path = "api/auth/github/callback/index.rs"
+name = "gh_callback" # Binary නම වෙනස් (Unique)
+path = "api/auth/github/callback.rs"
