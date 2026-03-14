@@ -308,3 +308,27 @@ body {
 .error-red a {
     color: red !important;
 }
+
+/* ටික් එක නැති වෙලාවට බටන් අඳුරු කරන්න */
+.disabled-link {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ටික් එක නැතුව එබුවොත් රතු වෙන්න */
+.error-red-text {
+    color: red !important;
+}
+
+.error-red-text a {
+    color: red !important;
+}
+
+/* Checkbox එකයි text එකයි එක පේළියට ගන්න */
+.footer-terms {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
