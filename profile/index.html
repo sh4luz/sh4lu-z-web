@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | sh4lu-z</title>
+    <link rel="stylesheet" href="../style.css"> <style>
+        body { background: #050505; font-family: 'Inter', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .profile-card { background: #0f0f0f; border: 1px solid #1a1a1a; padding: 40px; border-radius: 20px; width: 100%; max-width: 450px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .avatar-container { position: relative; display: inline-block; margin-bottom: 20px; }
+        .profile-img { width: 120px; height: 120px; border-radius: 50%; border: 3px solid #00ff88; object-fit: cover; }
+        .user-id-badge { background: #1a1a1a; color: #00ff88; font-size: 12px; padding: 5px 12px; border-radius: 50px; margin-bottom: 20px; display: inline-block; border: 1px solid #333; }
+        .input-group { text-align: left; margin-bottom: 20px; }
+        .input-group label { display: block; color: #888; font-size: 13px; margin-bottom: 8px; margin-left: 5px; }
+        .input-group input { width: 100%; padding: 12px 15px; background: #151515; border: 1px solid #222; border-radius: 10px; color: white; font-size: 15px; box-sizing: border-box; }
+        .input-group input:focus { border-color: #00ff88; outline: none; }
+        .btn-save { background: #00ff88; color: #000; border: none; padding: 14px; width: 100%; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .btn-save:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3); }
+        .btn-logout { background: transparent; color: #ff4444; border: 1px solid #ff4444; padding: 12px; width: 100%; border-radius: 10px; font-weight: 600; cursor: pointer; margin-top: 15px; transition: 0.3s; }
+        .btn-logout:hover { background: #ff4444; color: white; }
+        .back-link { display: block; margin-top: 25px; color: #555; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .back-link:hover { color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <div class="avatar-container">
+            <img id="profile-avatar" src="" alt="Avatar" class="profile-img">
+        </div>
+        <h2 id="user-display-name" style="color: white; margin: 10px 0;">User Name</h2>
+        <div class="user-id-badge">ID: <span id="display-id">Loading...</span></div>
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="input-name" placeholder="Enter your name">
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input type="text" id="input-phone" placeholder="+94 7X XXX XXXX">
+        </div>
+
+        <button class="btn-save" onclick="saveData()">Save Changes</button>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+
+        <a href="/" class="back-link">← Return to Home</a>
+    </div>
+
+    <script>
+        function getCookie(name) {
+            let value = "; " + document.cookie;
+            let parts = value.split("; " + name + "=");
+            if (parts.length === 2) return parts.pop().split(";").shift();
+        }
+
+        window.onload = function() {
+            const name = getCookie("user_name");
+            const id = getCookie("user_id");
+            const avatar = decodeURIComponent(getCookie("user_avatar") || "");
+
+            // ලොග් වෙලා නැත්නම් හෝම් පේජ් එකට හරවා යවනවා
+            if (!id) { window.location.href = "/"; return; }
+
+            document.getElementById("user-display-name").innerText = name;
+            document.getElementById("input-name").value = name;
+            document.getElementById("display-id").innerText = id;
+            document.getElementById("profile-avatar").src = avatar;
+        };
+
+        function saveData() {
+            const newName = document.getElementById("input-name").value;
+            const newPhone = document.getElementById("input-phone").value;
+            
+            // දැනට Cookie එකේ නම Update කරමු
+            document.cookie = "user_name=" + newName + "; path=/; max-age=" + (3600 * 24 * 7);
+            
+            alert("Profile Updated locally! (Firebase saving coming next)");
+            window.location.reload();
+        }
+
+        function logout() {
+            document.cookie = "user_name=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            document.cookie = "user_id=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            document.cookie = "user_avatar=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+            window.location.href = "/";
+        }
+    </script>
+</body>
+</html>
