@@ -17,38 +17,6 @@ link: "https://github.com/Syntiox"
   </p>
 </div>
 
-```javascript
-const Syntiox = {
-    type: "Research & Development Organization",
-    mission: "Engineering high-performance solutions and intelligent systems",
-    
-    focusAreas: [
-        "Artificial Intelligence & LLM Research",
-        "Cybersecurity & Ethical Hacking",
-        "High-Performance System Design",
-        "Open-Source Automation Tools"
-    ],
-    
-    currentProjects: {
-        ai: "Sinhala Language Model Research",
-        security: "Vulnerability Assessment & Networking Tools",
-        automation: "Intelligent Bot Ecosystems"
-    },
-
-    community: {
-        status: "Open for Collaboration",
-        contribution: "Forks, Issues, and PRs are highly welcome 🚀"
-    },
-
-    socials: {
-        youtube: "Syntiox",
-        facebook: "Syntiox Official",
-        email: "syntiox.official@gmail.com"
-    },
-
-    philosophy: "Building the future through open-source innovation."
-};
-```
 <div align="center">
   <br />
 
