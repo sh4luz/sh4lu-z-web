@@ -3,7 +3,7 @@
   "trailingSlash": true,
   "functions": {
     "api/**/*.rs": {
-      "runtime": "vercel-rust"
+      "runtime": "vercel-rust@0.1.1"
     }
   }
 }
