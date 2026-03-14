@@ -5,8 +5,8 @@
 (function() {
     // --- 1. CONFIGURATION: උඹේ URL 2 මෙතනට දාන්න ---
     const TARGETS = {
-        BOT: "https://sh4lu-z.vercel.app/images/bot.png",       // බොට්ලා යන තැන
-        INSPECT: "https://sh4lu-z.vercel.app/images/Inspect&Keys.png" // Inspect/Keys කරන අය යන තැන
+        BOT: "https://sh4lu-z.vercel.app/images/fuckman.jpg",       // බොට්ලා යන තැන
+        INSPECT: "https://sh4lu-z.vercel.app/images/fuckman.jpg" // Inspect/Keys කරන අය යන තැන
     };
 
     function nuke(url) {
