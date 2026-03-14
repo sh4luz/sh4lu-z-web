@@ -145,7 +145,7 @@
             <li><a href="tools">Tools</a></li>
             <li><a href="hidden-1">Hidden-1</a></li>
         </ul>
-        <div class="nav-auth">
+        <div class="nav-auth" id="nav-auth-container">
             <a href="sign-up" class="btn-signup">Sign Up</a>
         </div>
     </nav>
@@ -217,6 +217,37 @@
     function closeBanner() {
         document.getElementById('cookieBanner').style.display = 'none';
     }
+    function getCookie(name) {
+    let value = "; " + document.cookie;
+    let parts = value.split("; " + name + "=");
+    if (parts.length === 2) return parts.pop().split(";").shift();
+}
+
+window.onload = function() {
+    const userName = getCookie("user_name");
+    const userAvatar = decodeURIComponent(getCookie("user_avatar") || "");
+
+    if (userName) {
+        const authContainer = document.getElementById("nav-auth-container");
+        
+        // ලොග් වෙලා ඉන්නවා නම් Navbar එක වෙනස් කරනවා
+        authContainer.innerHTML = `
+            <div class="user-profile" style="display: flex; align-items: center; gap: 10px;">
+                <img src="${userAvatar}" alt="Profile" style="width: 35px; height: 35px; border-radius: 50%; border: 2px solid #00ff88;">
+                <span style="color: white; font-weight: 600;">${userName}</span>
+                <a href="javascript:void(0)" onclick="logout()" style="color: #ff4444; font-size: 12px; text-decoration: none; margin-left: 10px;">Logout</a>
+            </div>
+        `;
+    }
+};
+
+// Logout වෙද්දී Cookies ටික මකලා දානවා
+function logout() {
+    document.cookie = "user_name=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    document.cookie = "user_id=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    document.cookie = "user_avatar=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    window.location.reload(); // Page එක Refresh කරනවා
+}     
 </script>
 
 </body>
