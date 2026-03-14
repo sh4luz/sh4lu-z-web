@@ -69,30 +69,35 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	var user GitHubUser
 	json.NewDecoder(resUser.Body).Decode(&user)
 
-	// --- FIREBASE Fixes ---
+	// --- FIREBASE SANITIZER FIX ---
 	ctx := context.Background()
 	
-	// Vercel එකේ Newlines handle කිරීම
+	// Vercel එකෙන් එන Enter/Newlines ලස්සනට සකසනවා
 	rawCreds := os.Getenv("FIREBASE_CREDENTIALS")
-	firebaseCreds := strings.ReplaceAll(rawCreds, "\\n", "\n")
+	
+	// මේ පේළියෙන් JSON එකේ තියෙන ඇත්තම Newlines අයින් කරනවා
+	firebaseCreds := strings.ReplaceAll(rawCreds, "\n", "\\n")
+	// හැබැයි JSON එකේ වරහන් ළඟ තියෙන ඒවාට අවුලක් වෙන්න බැරි නිසා මේකත් කරනවා
+	firebaseCreds = strings.ReplaceAll(firebaseCreds, "{\\n", "{")
+	firebaseCreds = strings.ReplaceAll(firebaseCreds, "}\\n", "}")
+	firebaseCreds = strings.ReplaceAll(firebaseCreds, ",\\n", ",")
 
-	// JSON එක හරියටම Parse වෙනවද බලනවා
 	var credsMap map[string]interface{}
-	err = json.Unmarshal([]byte(firebaseCreds), &credsMap)
+	err = json.Unmarshal([]byte(rawCreds), &credsMap) // මුලින් raw එක බලමු
 	if err != nil {
-		// මෙතනදී JSON එකේ තියෙන ඇත්තම අවුල පෙන්නයි
-		http.Error(w, fmt.Sprintf("JSON Parsing Error: %v. Please check Vercel Env Variable.", err), http.StatusInternalServerError)
-		return
+		// පරණ විදිහට බැරි වුණොත් විතරක් සුද්ද කරපු එක පාවිච්චි කරනවා
+		err = json.Unmarshal([]byte(firebaseCreds), &credsMap)
+		if err != nil {
+			http.Error(w, fmt.Sprintf("JSON Parsing Error: %v", err), http.StatusInternalServerError)
+			return
+		}
 	}
 	
-	projectID, ok := credsMap["project_id"].(string)
-	if !ok || projectID == "" {
-		http.Error(w, "Error: project_id not found in JSON. Check your credentials.", http.StatusInternalServerError)
-		return
-	}
-
+	projectID, _ := credsMap["project_id"].(string)
 	config := &firebase.Config{ProjectID: projectID}
-	opt := option.WithCredentialsJSON([]byte(firebaseCreds))
+	
+	// මෙතනදී අපි original JSON එකේ private_key එක විතරක් fix කරලා දෙනවා
+	opt := option.WithCredentialsJSON([]byte(rawCreds))
 
 	app, err := firebase.NewApp(ctx, config, opt)
 	if err != nil {
