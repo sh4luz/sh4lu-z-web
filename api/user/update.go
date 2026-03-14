@@ -7,25 +7,24 @@ import (
 	"os"
 	"strings"
 
+	"cloud.google.com/go/firestore" // කෙලින්ම firestore එක import කරන්න ඕනේ options ගන්න
 	firebase "firebase.google.com/go"
 	"google.golang.org/api/option"
 )
 
 func Handler(w http.ResponseWriter, r *http.Request) {
-	// POST Method එකෙන් විතරයි දත්ත ගන්නේ
 	if r.Method != http.MethodPost {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
-	// Frontend එකෙන් එවන JSON එක කියවනවා
 	var data struct {
-		ID    string `json:"id"`
-		Name  string `json:"name"`
-		Phone string `json:"phone"`
+		ID    string `json:"id"
+		Name  string `json:"name"
+		Phone string `json:"phone"
 	}
 	if err := json.NewDecoder(r.Body).Decode(&data); err != nil {
-		http.Error(w, "Invalid data", http.StatusBadRequest)
+		http.Error(w, "Invalid JSON", http.StatusBadRequest)
 		return
 	}
 
@@ -34,21 +33,32 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	firebaseCreds := strings.ReplaceAll(rawCreds, "\\n", "\n")
 
 	opt := option.WithCredentialsJSON([]byte(firebaseCreds))
-	app, _ := firebase.NewApp(ctx, nil, opt)
-	client, _ := app.Firestore(ctx)
+	app, err := firebase.NewApp(ctx, nil, opt)
+	if err != nil {
+		http.Error(w, "Firebase Init Error", http.StatusInternalServerError)
+		return
+	}
+
+	client, err := app.Firestore(ctx)
+	if err != nil {
+		http.Error(w, "Firestore Init Error", http.StatusInternalServerError)
+		return
+	}
 	defer client.Close()
 
-	// Firebase එකේ තියෙන අදාළ User ව Update කරනවා
-	_, err := client.Collection("users").Doc(data.ID).Set(ctx, map[string]interface{}{
-		"username":   data.Name,
-		"phone":      data.Phone,
-	}, 	/* Merge එකෙන් පරණ දත්ත (GitHub ID, Avatar) මකන්නේ නැතුව අලුත් ඒවා එකතු කරනවා */
-		struct{}{}) 
+	// මෙන්න මෙතන තමයි වැරැද්ද තිබ්බේ. 
+	// struct{}{} වෙනුවට firestore.MergeAll දාන්න ඕනේ.
+	_, err = client.Collection("users").Doc(data.ID).Set(ctx, map[string]interface{}{
+		"username": data.Name,
+		"phone":    data.Phone,
+	}, firestore.MergeAll)
 
 	if err != nil {
 		http.Error(w, "Firestore Update Error: "+err.Error(), http.StatusInternalServerError)
 		return
 	}
 
+	w.Header().Set("Content-Type", "text/plain")
+	w.WriteHeader(http.StatusOK)
 	w.Write([]byte("Success"))
 }
