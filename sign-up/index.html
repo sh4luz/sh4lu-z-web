@@ -137,9 +137,8 @@
         if (!termsCheckbox.checked) {
             event.preventDefault(); // ටික් එක නැත්නම් ලින්ක් එකට යන එක නවත්වනවා
             
-            // රතු පාට කරලා error එක පෙන්නනවා
+            // Terms Container එක විතරක් රතු පාට කරනවා (බටන් රතු වෙන්නෙ නෑ)
             termsContainer.classList.add('error-red');
-            event.currentTarget.classList.add('error-red');
         }
     }
 
@@ -150,10 +149,8 @@
     // Checkbox එකට ටික් එකක් දැම්මම වෙන දේ
     termsCheckbox.addEventListener('change', function() {
         if (this.checked) {
-            // ටික් එක දැම්මම රතු පාට අයින් කරනවා
+            // ටික් එක දැම්මම Terms එකේ රතු පාට අයින් කරනවා
             termsContainer.classList.remove('error-red');
-            googleBtn.classList.remove('error-red');
-            githubBtn.classList.remove('error-red');
 
             // බටන් අන්ලොක් කරනවා (Opacity එක සාමාන්‍ය තත්වෙට එනවා)
             googleBtn.classList.remove('disabled-btn');
