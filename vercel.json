@@ -1,9 +1,14 @@
 {
   "cleanUrls": true,
   "trailingSlash": true,
-  "functions": {
-    "api/**/*.rs": {
-      "runtime": "vercel-rust@latest"
+  "rewrites": [
+    {
+      "source": "/api/auth/github",
+      "destination": "/api/github_login"
+    },
+    {
+      "source": "/api/auth/github/callback",
+      "destination": "/api/github_callback"
     }
-  }
+  ]
 }
