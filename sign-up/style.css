@@ -287,3 +287,27 @@ body {
     font-size: 11px;
     color: #a3a3a3;
 }
+
+/* මුලින්ම බටන් ටික ලොක් වෙලා තියෙන බව පෙන්වන්න */
+.disabled-btn {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ඇතුළෙ තියෙන button එකෙත් cursor එක වෙනස් කරන්න */
+.disabled-btn button {
+    cursor: not-allowed !important;
+}
+
+/* ටික් එක නැතුව එබුවම ඇතුළෙ තියෙන button එක රතු පාට වෙන්න */
+.error-red button {
+    color: red !important;
+    border: 1px solid red !important;
+    transition: 0.3s ease;
+}
+
+/* ටික් එක නැතුව එබුවම Terms text එක රතු පාට වෙන්න */
+.error-red {
+    color: red !important;
+    transition: 0.3s ease;
+}
