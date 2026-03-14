@@ -279,3 +279,18 @@ body {
         transform: translateY(0); /* නියමිත තැනට එනවා */
     }
 }
+
+.user-profile {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 5px 15px;
+    border-radius: 50px;
+    backdrop-filter: blur(5px);
+}
+
+.nav-avatar {
+    transition: transform 0.3s ease;
+}
+
+.nav-avatar:hover {
+    transform: scale(1.1);
+}
