@@ -1,4 +1,9 @@
 {
   "cleanUrls": true,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "functions": {
+    "api/**/*.rs": {
+      "runtime": "vercel-rust@4.0.11"
+    }
+  }
 }
