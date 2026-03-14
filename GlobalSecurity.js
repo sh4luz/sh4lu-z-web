@@ -1,71 +1,65 @@
+/**
+ * Syntiox Ultimate Global Security v5.0
+ * Logic: Bot Detection & Inspect Protection
+ */
 (function() {
-    const redirectURL = "https://www.youtube.com/@sh4lu_z";
+    // --- 1. CONFIGURATION: උඹේ URL 2 මෙතනට දාන්න ---
+    const TARGETS = {
+        BOT: "https://sh4lu-z.vercel.app/images/bot.png",       // බොට්ලා යන තැන
+        INSPECT: "https://sh4lu-z.vercel.app/images/Inspect&Keys.png" // Inspect/Keys කරන අය යන තැන
+    };
 
-    // 1. NUKE: සම්පූර්ණයෙන් බ්ලොක් කිරීම
-    function nuke() {
-        document.documentElement.innerHTML = ""; // මුළු HTML එකම මකනවා
-        window.location.replace(redirectURL);
+    function nuke(url) {
+        document.documentElement.innerHTML = "";
+        window.location.replace(url);
     }
 
-    // 2. REVEAL: සියලුම checks පාස් වුණොත් විතරක් පේජ් එක පෙන්වනවා
-    function revealPage() {
+    // සියලුම පරීක්ෂණ සාර්ථක නම් පේජ් එක පෙන්වන function එක
+    function unlockPage() {
         const style = document.createElement('style');
         style.innerHTML = 'html { display: block !important; }';
         document.head.appendChild(style);
     }
 
-    // 3. BROWSER LOGIN CHECK (Hard Validation)
-    function validateAndReveal() {
-        const img = new Image();
-        // Google ලොග් වෙලා ඉන්න අයට විතරක් වැඩ කරන image URL එකක්
-        img.src = "https://accounts.google.com/CheckCookie?continue=https%3A%2F%2Fwww.google.com%2Ffavicon.ico&time=" + new Date().getTime();
-
-        img.onload = function() {
-            // පින්තූරය ලෝඩ් වුණා කියන්නේ මූ ලොග් වෙලා ඉන්නේ
-            revealPage(); 
-        };
-
-        img.onerror = function() {
-            // Guest mode හෝ ලොග් වෙලා නැතිනම් කෙලින්ම nuke කරනවා
-            console.log("Access Denied: Not signed into browser.");
-            nuke();
-        };
-
-        // තත්පර 3ක් ඇතුළත image එක load වුණේ නැත්නම් (slow connection හෝ blocked නම්) nuke කරනවා
-        setTimeout(() => {
-            if (document.head.querySelector('style')?.innerHTML !== 'html { display: block !important; }') {
-                nuke();
-            }
-        }, 3000);
+    // --- 2. BOT DETECTION ---
+    const isBot = navigator.webdriver || !navigator.languages || navigator.languages.length === 0;
+    if (isBot) {
+        nuke(TARGETS.BOT);
+        return;
     }
 
-    // 4. BOT DETECTION (කෙලින්ම බලනවා)
-    if (navigator.webdriver || !navigator.languages || navigator.languages.length === 0) {
-        nuke();
-        return; // මෙතනින්ම නතර කරනවා
-    }
-
-    // 5. ANTI-DEBUGGER & OTHER CHECKS
+    // --- 3. INSPECT & KEYBOARD PROTECTION ---
+    
+    // Anti-Debugger Loop
     setInterval(function() {
         const start = new Date();
         debugger; 
-        if (new Date() - start > 100) nuke();
+        if (new Date() - start > 100) nuke(TARGETS.INSPECT);
     }, 1000);
 
-    window.addEventListener('resize', () => {
-        if ((window.outerWidth - window.innerWidth) > 160) nuke();
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 73) || (e.ctrlKey && e.keyCode == 85)) {
-            e.preventDefault();
-            nuke();
+    // Window Resize Detection (Inspect open කළහොත්)
+    window.addEventListener('resize', function() {
+        if ((window.outerWidth - window.innerWidth) > 160 || (window.outerHeight - window.innerHeight) > 160) {
+            nuke(TARGETS.INSPECT);
         }
     });
 
+    // Shortcuts (F12, Ctrl+Shift+I, Ctrl+U)
+    document.addEventListener('keydown', function(e) {
+        if (
+            e.keyCode == 123 || // F12
+            (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74 || e.keyCode == 67)) || 
+            (e.ctrlKey && e.keyCode == 85) // Ctrl+U
+        ) {
+            e.preventDefault();
+            nuke(TARGETS.INSPECT);
+        }
+    });
+
+    // Right Click (Context Menu) Block
     document.addEventListener('contextmenu', e => e.preventDefault());
 
-    // START PROTECTION: ඉස්සෙල්ලාම බලන්නේ ලොගින් එක
-    validateAndReveal();
+    // හැමදේම හරි නම් දොර අරින්න
+    unlockPage();
 
 })();
