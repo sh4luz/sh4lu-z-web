@@ -1,14 +1,4 @@
 {
   "cleanUrls": true,
-  "trailingSlash": true,
-  "rewrites": [
-    {
-      "source": "/api/auth/github",
-      "destination": "/api/github_login"
-    },
-    {
-      "source": "/api/auth/github/callback",
-      "destination": "/api/github_callback"
-    }
-  ]
+  "trailingSlash": true
 }
