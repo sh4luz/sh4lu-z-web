@@ -3,6 +3,7 @@ package handler
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/url"
 	"os"
@@ -16,12 +17,17 @@ import (
 
 func Handler(w http.ResponseWriter, r *http.Request) {
 	code := r.URL.Query().Get("code")
+	if code == "" {
+		http.Error(w, "Code එකක් ලැබුණේ නැත!", http.StatusBadRequest)
+		return
+	}
+
 	clientID := os.Getenv("GOOGLE_CLIENT_ID")
 	clientSecret := os.Getenv("GOOGLE_CLIENT_SECRET")
-	redirectURI := "https://sh4lu-z-web.vercel.app/api/auth/google/callback"
+	redirectURI := "https://sh4lu-z.vercel.app/api/auth/google/callback"
 
-	// 1. Google එකෙන් Access Token එක ගන්නවා
-	resp, _ := http.PostForm("https://oauth2.googleapis.com/token", url.Values{
+	// 1. Token එක ගන්නවා
+	resp, err := http.PostForm("https://oauth2.googleapis.com/token", url.Values{
 		"code":          {code},
 		"client_id":     {clientID},
 		"client_secret": {clientSecret},
@@ -29,12 +35,28 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 		"grant_type":    {"authorization_code"},
 	})
 	
+	if err != nil {
+		http.Error(w, "Token Exchange Error: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+
 	var tokenData map[string]interface{}
 	json.NewDecoder(resp.Body).Decode(&tokenData)
-	accessToken, _ := tokenData["access_token"].(string)
+	
+	accessToken, ok := tokenData["access_token"].(string)
+	if !ok {
+		// මෙතන තමයි ගොඩක් වෙලාවට එරර් එක එන්නේ (Client ID/Secret වැරදි නම්)
+		http.Error(w, fmt.Sprintf("Access Token ලබාගත නොහැක. Google ප්‍රතිචාරය: %v", tokenData), http.StatusInternalServerError)
+		return
+	}
 
-	// 2. Token එකෙන් User ගේ නම, පින්තූරය ගන්නවා
-	userResp, _ := http.Get("https://www.googleapis.com/oauth2/v2/userinfo?access_token=" + accessToken)
+	// 2. User Info ගන්නවා
+	userResp, err := http.Get("https://www.googleapis.com/oauth2/v2/userinfo?access_token=" + accessToken)
+	if err != nil {
+		http.Error(w, "User Info Error: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+	
 	var googleUser struct {
 		ID      string `json:"id"`
 		Email   string `json:"email"`
@@ -43,18 +65,27 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	}
 	json.NewDecoder(userResp.Body).Decode(&googleUser)
 
-	// 3. Firebase Setup
+	// 3. Firebase Save (අපි කලින් කරපු Fix එකම මෙතනටත් දැම්මා)
 	ctx := context.Background()
 	rawCreds := os.Getenv("FIREBASE_CREDENTIALS")
 	firebaseCreds := strings.ReplaceAll(rawCreds, "\\n", "\n")
 	opt := option.WithCredentialsJSON([]byte(firebaseCreds))
-	app, _ := firebase.NewApp(ctx, nil, opt)
-	client, _ := app.Firestore(ctx)
+	
+	app, err := firebase.NewApp(ctx, nil, opt)
+	if err != nil {
+		http.Error(w, "Firebase Setup Error: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+	
+	client, err := app.Firestore(ctx)
+	if err != nil {
+		http.Error(w, "Firestore Error: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
 	defer client.Close()
 
-	// Google ID එකෙන් Document එකක් හදනවා
 	docID := "google_" + googleUser.ID
-	_, _ = client.Collection("users").Doc(docID).Set(ctx, map[string]interface{}{
+	_, err = client.Collection("users").Doc(docID).Set(ctx, map[string]interface{}{
 		"provider":   "google",
 		"google_id":  googleUser.ID,
 		"username":   googleUser.Name,
@@ -63,7 +94,12 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 		"last_login": time.Now(),
 	}, firestore.MergeAll)
 
-	// 4. Cookies සෙට් කරලා Home Page එකට යවනවා
+	if err != nil {
+		http.Error(w, "Database Save Error: "+err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	// 4. Cookies & Redirect
 	http.SetCookie(w, &http.Cookie{Name: "user_name", Value: googleUser.Name, Path: "/", MaxAge: 3600 * 24 * 7})
 	http.SetCookie(w, &http.Cookie{Name: "user_id", Value: docID, Path: "/", MaxAge: 3600 * 24 * 7})
 	http.SetCookie(w, &http.Cookie{Name: "user_avatar", Value: url.QueryEscape(googleUser.Picture), Path: "/", MaxAge: 3600 * 24 * 7})
