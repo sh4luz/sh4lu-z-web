@@ -77,31 +77,30 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 ctx := context.Background()
 rawCreds := os.Getenv("FIREBASE_CREDENTIALS")
 
-// --- පිරිසිදු කිරීමේ පියවර ---
-// 1. වටේට තියෙන හිස්තැන් අයින් කරනවා
+// --- පිරිසිදු කිරීම (Cleaning Only) ---
+// වටේට තියෙන හිස්තැන් සහ අනවශ්‍ය Quotes අයින් කරනවා
 firebaseCreds := strings.TrimSpace(rawCreds)
-// 2. Vercel එකෙන් වටේට Quotes (") දාලා තිබ්බොත් ඒ දෙක අයින් කරනවා (වැදගත්ම දේ)
 firebaseCreds = strings.Trim(firebaseCreds, "\"")
-// 3. Newlines (\n) නිවැරදිව සකස් කරනවා
-firebaseCreds = strings.ReplaceAll(firebaseCreds, "\\n", "\n")
+
+// ❗ වැදගත්ම දේ: පරණ ReplaceAll පේළිය අයින් කරන්න!
+// JSON parser එකට \n අකුරු දෙක ඒ විදිහටම ඕනේ.
 
 var credsMap map[string]interface{}
-// මෙතනදී දැන් පිරිසිදු කරපු firebaseCreds එක පාවිච්චි කරනවා
 if err := json.Unmarshal([]byte(firebaseCreds), &credsMap); err != nil {
-    // තාමත් අවුල් නම් එරර් එකේ විස්තර JSON එකක් විදිහටම බලාගමු
+    // දැන් මෙතන එරර් එක එන්නේ නැහැ
     w.Header().Set("Content-Type", "application/json")
     w.WriteHeader(http.StatusInternalServerError)
     json.NewEncoder(w).Encode(map[string]interface{}{
         "error":   "JSON Unmarshal Failed",
         "details": err.Error(),
-        "preview": firebaseCreds[:50], // JSON එකේ මුල බලන්න
+        "preview": firebaseCreds[:30], 
     })
     return
 }
 
 projectID, _ := credsMap["project_id"].(string)
 
-// config එකට ProjectID එක අතින් ලබාදීම
+// Config සහ Credentials ලබාදීම
 config := &firebase.Config{ProjectID: projectID}
 opt := option.WithCredentialsJSON([]byte(firebaseCreds))
 
