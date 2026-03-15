@@ -12,6 +12,7 @@ import (
 )
 
 func Handler(w http.ResponseWriter, r *http.Request) {
+	// URL එකෙන් ID එක ගන්නවා (උදා: /api/user/get?id=111111111)
 	userID := r.URL.Query().Get("id")
 	if userID == "" {
 		http.Error(w, "User ID is required", http.StatusBadRequest)
@@ -20,7 +21,10 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 
 	ctx := context.Background()
 	rawCreds := os.Getenv("FIREBASE_CREDENTIALS")
-	firebaseCreds := strings.Trim(strings.TrimSpace(rawCreds), "\"")
+	
+	// --- අර පරණ පිරිසිදු කිරීමේ ලොජික් එකමයි ---
+	firebaseCreds := strings.TrimSpace(rawCreds)
+	firebaseCreds = strings.Trim(firebaseCreds, "\"")
 
 	var credsMap map[string]interface{}
 	json.Unmarshal([]byte(firebaseCreds), &credsMap)
@@ -29,17 +33,27 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	config := &firebase.Config{ProjectID: projectID}
 	opt := option.WithCredentialsJSON([]byte(firebaseCreds))
 
-	app, _ := firebase.NewApp(ctx, config, opt)
-	client, _ := app.Firestore(ctx)
-	defer client.Close()
-
-	// ඩේටාබේස් එකෙන් යූසර්ව සොයාගැනීම
-	doc, err := client.Collection("users").Doc(userID).Get(ctx)
+	app, err := firebase.NewApp(ctx, config, opt)
 	if err != nil {
-		http.Error(w, "User not found", http.StatusNotFound)
+		http.Error(w, "Firebase Init Error", http.StatusInternalServerError)
 		return
 	}
 
+	client, err := app.Firestore(ctx)
+	if err != nil {
+		http.Error(w, "Firestore Error", http.StatusInternalServerError)
+		return
+	}
+	defer client.Close()
+
+	// ඩේටාබේස් එකෙන් යූසර්ගේ Document එක ගන්නවා
+	doc, err := client.Collection("users").Doc(userID).Get(ctx)
+	if err != nil {
+		http.Error(w, "User Not Found", http.StatusNotFound)
+		return
+	}
+
+	// සාර්ථක නම් JSON එකක් විදිහට දත්ත යවනවා
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(doc.Data())
 }
