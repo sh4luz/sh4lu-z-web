@@ -78,17 +78,21 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	firebaseCreds := strings.ReplaceAll(rawCreds, "\\n", "\n")
 
 	var credsMap map[string]interface{}
-	json.Unmarshal([]byte(firebaseCreds), &credsMap)
-	projectID, _ := credsMap["project_id"].(string)
+json.Unmarshal([]byte(firebaseCreds), &credsMap)
+projectID, _ := credsMap["project_id"].(string)
 
-	config := &firebase.Config{ProjectID: projectID}
-	opt := option.WithCredentialsJSON([]byte(firebaseCreds))
+// 2. Config එකට Project ID එක ඇතුළත් කිරීම
+config := &firebase.Config{
+    ProjectID: projectID,
+}
 
-	app, err := firebase.NewApp(ctx, config, opt)
-	if err != nil {
-		http.Error(w, "Firebase Init Error", http.StatusInternalServerError)
-		return
-	}
+// 3. Config එක සහ Credentials එකතු කර App එක සෑදීම
+opt := option.WithCredentialsJSON([]byte(firebaseCreds))
+app, err := firebase.NewApp(ctx, config, opt) // මෙතන config එක අනිවාර්යයි
+if err != nil {
+    http.Error(w, "Firebase Init Error", http.StatusInternalServerError)
+    return
+}
 
 	firestoreClient, err := app.Firestore(ctx)
 	if err != nil {
