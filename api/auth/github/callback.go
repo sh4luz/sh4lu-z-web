@@ -92,10 +92,15 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 
 	firestoreClient, err := app.Firestore(ctx)
 	if err != nil {
-		http.Error(w, "Firestore Error", http.StatusInternalServerError)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]interface{}{
+			"error_point": "app.Firestore(ctx) failed",
+			"details":      err.Error(),
+		})
+		
 		return
 	}
-	defer firestoreClient.Close()
 
 	// ---------------------------------------------------------
 	// 4. TRANSACTION & ACCOUNT LOGIC
