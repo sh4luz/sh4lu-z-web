@@ -30,7 +30,7 @@ type GitHubUser struct {
 func Handler(w http.ResponseWriter, r *http.Request) {
 	code := r.URL.Query().Get("code")
 	if code == "" {
-		http.Error(w, "Code එකක් නැත!", http.StatusBadRequest)
+		http.Error(w, "Code එකක් ලැබුණේ නැත!", http.StatusBadRequest)
 		return
 	}
 
@@ -49,7 +49,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	httpClient := &http.Client{}
 	resToken, err := httpClient.Do(reqToken)
 	if err != nil {
-		http.Error(w, "Token Error", http.StatusInternalServerError)
+		http.Error(w, "Token Exchange Error", http.StatusInternalServerError)
 		return
 	}
 	defer resToken.Body.Close()
@@ -64,7 +64,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 
 	resUser, err := httpClient.Do(reqUser)
 	if err != nil {
-		http.Error(w, "User Error", http.StatusInternalServerError)
+		http.Error(w, "User Details Error", http.StatusInternalServerError)
 		return
 	}
 	defer resUser.Body.Close()
@@ -72,81 +72,85 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	var user GitHubUser
 	json.NewDecoder(resUser.Body).Decode(&user)
 
-	// 3. Firebase Setup
+	// 3. Firebase Setup (Project ID Fix එක සමඟ)
 	ctx := context.Background()
 	rawCreds := os.Getenv("FIREBASE_CREDENTIALS")
 	firebaseCreds := strings.ReplaceAll(rawCreds, "\\n", "\n")
 
 	var credsMap map[string]interface{}
-json.Unmarshal([]byte(firebaseCreds), &credsMap)
-projectID, _ := credsMap["project_id"].(string)
-
-// 2. Config එකට Project ID එක ඇතුළත් කිරීම
-config := &firebase.Config{
-    ProjectID: projectID,
-}
-
-// 3. Config එක සහ Credentials එකතු කර App එක සෑදීම
-opt := option.WithCredentialsJSON([]byte(firebaseCreds))
-app, err := firebase.NewApp(ctx, config, opt) // මෙතන config එක අනිවාර්යයි
-if err != nil {
-    http.Error(w, "Firebase Init Error", http.StatusInternalServerError)
-    return
-}
-
-	firestoreClient, err := app.Firestore(ctx)
-	if err != nil {
-		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(http.StatusInternalServerError)
-		json.NewEncoder(w).Encode(map[string]interface{}{
-			"error_point": "app.Firestore(ctx) failed",
-			"details":      err.Error(),
-		})
-		
+	if err := json.Unmarshal([]byte(firebaseCreds), &credsMap); err != nil {
+		http.Error(w, "JSON Credential Error", http.StatusInternalServerError)
 		return
 	}
 
+	projectID, _ := credsMap["project_id"].(string)
+
+	// මෙතන තමයි වැදගත්ම දේ - Explicitly Project ID එක දෙනවා
+	config := &firebase.Config{ProjectID: projectID}
+	opt := option.WithCredentialsJSON([]byte(firebaseCreds))
+
+	app, err := firebase.NewApp(ctx, config, opt)
+	if err != nil {
+		http.Error(w, "Firebase Init Error", http.StatusInternalServerError)
+		return
+	}
+
+	firestoreClient, err := app.Firestore(ctx)
+	if err != nil {
+		// එරර් එක ආවොත් බලාගන්න JSON එකක් විදිහට දෙනවා
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]interface{}{
+			"error":   "Firestore Connection Failed",
+			"details": err.Error(),
+		})
+		return
+	}
+	defer firestoreClient.Close()
+
 	// ---------------------------------------------------------
-	// 4. TRANSACTION & ACCOUNT LOGIC
+	// 4. TRANSACTION & ACCOUNT LOGIC (Sequential ID)
 	// ---------------------------------------------------------
 	
 	var finalInternalID string
 
-	// GitHub ID එකෙන් සර්ච් කරනවා
+	// මුලින්ම බලනවා මේ GitHub ID එක දැනටමත් අපේ ඩේටාබේස් එකේ ඉන්නවද කියලා
 	iter := firestoreClient.Collection("users").Where("github_id", "==", user.ID).Limit(1).Documents(ctx)
 	existingDoc, err := iter.Next()
 
 	if err == iterator.Done {
-		// අලුත් යූසර් කෙනෙක් - Transaction එක ආරම්භ කරමු
+		// අලුත් යූසර් කෙනෙක් - පෝලිමේ ඊළඟ අංකය ලබා ගමු
 		err = firestoreClient.RunTransaction(ctx, func(ctx context.Context, tx *firestore.Transaction) error {
+			// පාර: counters (collection) -> counters (document)
 			counterRef := firestoreClient.Collection("counters").Doc("counters")
 			doc, err := tx.Get(counterRef)
 			if err != nil {
 				return err
 			}
 
-			lastID, err := doc.DataAt("last_user_id")
+			val, err := doc.DataAt("last_user_id")
 			if err != nil {
 				return err
 			}
 			
-			newID := lastID.(int64) + 1
+			lastID := val.(int64)
+			newID := lastID + 1
 			finalInternalID = strconv.FormatInt(newID, 10)
 
-			// Counter එක වැඩි කරනවා
+			// Counter එක Update කරනවා
 			return tx.Update(counterRef, []firestore.Update{{Path: "last_user_id", Value: newID}})
 		})
 		
 		if err != nil {
-			http.Error(w, "Transaction Failed: "+err.Error(), http.StatusInternalServerError)
+			http.Error(w, "ID Generation Transaction Failed: "+err.Error(), http.StatusInternalServerError)
 			return
 		}
 	} else {
-		// පරණ යූසර් - කලින් තිබුණ ID එකම ගන්නවා
+		// පරණ යූසර් - කලින් තිබුණ 111111XXX ID එකම ගන්නවා
 		finalInternalID = existingDoc.Ref.ID
 	}
 
-	// 5. Firestore Update
+	// 5. Firestore එකේ දත්ත සේව් කිරීම (MergeAll නිසා පරණ දත්ත මැකෙන්නේ නැහැ)
 	_, err = firestoreClient.Collection("users").Doc(finalInternalID).Set(ctx, map[string]interface{}{
 		"id":              finalInternalID,
 		"username":        user.Login,
@@ -160,11 +164,11 @@ if err != nil {
 	}, firestore.MergeAll)
 
 	if err != nil {
-		http.Error(w, "DB Save Error", http.StatusInternalServerError)
+		http.Error(w, "Database Save Error", http.StatusInternalServerError)
 		return
 	}
 
-	// 6. Cookies & Redirect
+	// 6. Cookies ලබා දීම සහ Redirect කිරීම
 	http.SetCookie(w, &http.Cookie{Name: "user_name", Value: user.Login, Path: "/", MaxAge: 3600 * 24 * 7})
 	http.SetCookie(w, &http.Cookie{Name: "user_id", Value: finalInternalID, Path: "/", MaxAge: 3600 * 24 * 7})
 	http.SetCookie(w, &http.Cookie{Name: "user_avatar", Value: url.QueryEscape(user.AvatarURL), Path: "/", MaxAge: 3600 * 24 * 7})
