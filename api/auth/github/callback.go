@@ -94,7 +94,7 @@ if err := json.Unmarshal([]byte(firebaseCreds), &credsMap); err != nil {
     json.NewEncoder(w).Encode(map[string]interface{}{
         "error":   "JSON Unmarshal Failed",
         "details": err.Error(),
-        "preview": firebaseCreds[:20], // JSON එකේ මුල බලන්න
+        "preview": firebaseCreds[:50], // JSON එකේ මුල බලන්න
     })
     return
 }
