@@ -3,7 +3,6 @@ package handler
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"net/url"
 	"os"
@@ -73,7 +72,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	var user GitHubUser
 	json.NewDecoder(resUser.Body).Decode(&user)
 
-	// 3. FIREBASE SETUP
+	// 3. Firebase Setup
 	ctx := context.Background()
 	rawCreds := os.Getenv("FIREBASE_CREDENTIALS")
 	firebaseCreds := strings.ReplaceAll(rawCreds, "\\n", "\n")
@@ -86,6 +85,11 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	opt := option.WithCredentialsJSON([]byte(firebaseCreds))
 
 	app, err := firebase.NewApp(ctx, config, opt)
+	if err != nil {
+		http.Error(w, "Firebase Init Error", http.StatusInternalServerError)
+		return
+	}
+
 	firestoreClient, err := app.Firestore(ctx)
 	if err != nil {
 		http.Error(w, "Firestore Error", http.StatusInternalServerError)
@@ -94,59 +98,64 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	defer firestoreClient.Close()
 
 	// ---------------------------------------------------------
-	// 4. TRANSACTION & ACCOUNT LOGIC (මෙහිදී තමයි අලුත් ID එක දෙන්නේ)
+	// 4. TRANSACTION & ACCOUNT LOGIC
 	// ---------------------------------------------------------
 	
 	var finalInternalID string
 
-	// මුලින්ම බලනවා මේ GitHub ID එකෙන් යූසර් කෙනෙක් දැනටමත් ඉන්නවද කියලා
+	// GitHub ID එකෙන් සර්ච් කරනවා
 	iter := firestoreClient.Collection("users").Where("github_id", "==", user.ID).Limit(1).Documents(ctx)
 	existingDoc, err := iter.Next()
 
 	if err == iterator.Done {
-		// අලුත් යූසර් කෙනෙක්! Transaction එකක් හරහා අංකය වැඩි කරමු
-		err = firestoreClient.RunTransaction(ctx, func(ctx context.Background(), tx *firestore.Transaction) error {
+		// අලුත් යූසර් කෙනෙක් - Transaction එක ආරම්භ කරමු
+		err = firestoreClient.RunTransaction(ctx, func(ctx context.Context, tx *firestore.Transaction) error {
 			counterRef := firestoreClient.Collection("system").Doc("counters")
 			doc, err := tx.Get(counterRef)
 			if err != nil {
 				return err
 			}
 
-			lastID, _ := doc.DataAt("last_user_id")
+			lastID, err := doc.DataAt("last_user_id")
+			if err != nil {
+				return err
+			}
+			
 			newID := lastID.(int64) + 1
 			finalInternalID = strconv.FormatInt(newID, 10)
 
-			// Counter එක Update කරනවා
+			// Counter එක වැඩි කරනවා
 			return tx.Update(counterRef, []firestore.Update{{Path: "last_user_id", Value: newID}})
 		})
+		
 		if err != nil {
-			http.Error(w, "ID Generation Error: "+err.Error(), http.StatusInternalServerError)
+			http.Error(w, "Transaction Failed: "+err.Error(), http.StatusInternalServerError)
 			return
 		}
 	} else {
-		// පරණ යූසර්! එයාගේ තිබ්බ ID (111111XXX) එකම ගන්නවා
+		// පරණ යූසර් - කලින් තිබුණ ID එකම ගන්නවා
 		finalInternalID = existingDoc.Ref.ID
 	}
 
-	// 5. දත්ත Firestore එකේ සේව් කිරීම
+	// 5. Firestore Update
 	_, err = firestoreClient.Collection("users").Doc(finalInternalID).Set(ctx, map[string]interface{}{
-		"id":              finalInternalID, // අපේ පිළිවෙළට යන ID එක
+		"id":              finalInternalID,
 		"username":        user.Login,
 		"email":           user.Email,
 		"github_id":       user.ID,
 		"github_username": user.Login,
-		"about":           "", // දැනට හිස්ව තබමු
+		"about":           "",
 		"role":            "Member",
 		"img_link":        user.AvatarURL,
 		"last_login":      time.Now(),
 	}, firestore.MergeAll)
 
 	if err != nil {
-		http.Error(w, "Database Update Error", http.StatusInternalServerError)
+		http.Error(w, "DB Save Error", http.StatusInternalServerError)
 		return
 	}
 
-	// 6. COOKIES සෙට් කර පින්තූරය Encode කර Redirect කිරීම
+	// 6. Cookies & Redirect
 	http.SetCookie(w, &http.Cookie{Name: "user_name", Value: user.Login, Path: "/", MaxAge: 3600 * 24 * 7})
 	http.SetCookie(w, &http.Cookie{Name: "user_id", Value: finalInternalID, Path: "/", MaxAge: 3600 * 24 * 7})
 	http.SetCookie(w, &http.Cookie{Name: "user_avatar", Value: url.QueryEscape(user.AvatarURL), Path: "/", MaxAge: 3600 * 24 * 7})
