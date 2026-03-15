@@ -39,13 +39,20 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Token Exchange Error", http.StatusInternalServerError)
 		return
 	}
+	defer resp.Body.Close()
 
 	var tokenData map[string]interface{}
 	json.NewDecoder(resp.Body).Decode(&tokenData)
 	accessToken, _ := tokenData["access_token"].(string)
 
 	// 2. Google User Info ලබා ගැනීම
-	userResp, _ := http.Get("https://www.googleapis.com/oauth2/v2/userinfo?access_token=" + accessToken)
+	userResp, err := http.Get("https://www.googleapis.com/oauth2/v2/userinfo?access_token=" + accessToken)
+	if err != nil {
+		http.Error(w, "User Info Error", http.StatusInternalServerError)
+		return
+	}
+	defer userResp.Body.Close()
+
 	var googleUser struct {
 		ID      string `json:"id"`
 		Email   string `json:"email"`
@@ -54,20 +61,39 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	}
 	json.NewDecoder(userResp.Body).Decode(&googleUser)
 
-	// 3. Firebase Setup
+	// 3. Firebase Setup (With Refined JSON Handling)
 	ctx := context.Background()
 	rawCreds := os.Getenv("FIREBASE_CREDENTIALS")
-	firebaseCreds := strings.ReplaceAll(rawCreds, "\\n", "\n")
+	
+	// Vercel Quotes සහ Newlines නිවැරදි කිරීම
+	firebaseCreds := strings.TrimSpace(rawCreds)
+	firebaseCreds = strings.Trim(firebaseCreds, "\"")
+	// සටහන: \n අකුරු දෙක කෙලින්ම Parser එකට දෙමු, Replace කරන්න එපා.
 
 	var credsMap map[string]interface{}
-	json.Unmarshal([]byte(firebaseCreds), &credsMap)
+	if err := json.Unmarshal([]byte(firebaseCreds), &credsMap); err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusInternalServerError)
+		json.NewEncoder(w).Encode(map[string]interface{}{"error": "JSON Unmarshal Failed", "details": err.Error()})
+		return
+	}
+
 	projectID, _ := credsMap["project_id"].(string)
 
 	config := &firebase.Config{ProjectID: projectID}
 	opt := option.WithCredentialsJSON([]byte(firebaseCreds))
 
-	app, _ := firebase.NewApp(ctx, config, opt)
-	client, _ := app.Firestore(ctx)
+	app, err := firebase.NewApp(ctx, config, opt)
+	if err != nil {
+		http.Error(w, "Firebase Init Error", http.StatusInternalServerError)
+		return
+	}
+
+	client, err := app.Firestore(ctx)
+	if err != nil {
+		http.Error(w, "Firestore Connection Error", http.StatusInternalServerError)
+		return
+	}
 	defer client.Close()
 
 	// ---------------------------------------------------------
@@ -89,15 +115,20 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 				return err
 			}
 
-			lastID, _ := doc.DataAt("last_user_id")
-			newID := lastID.(int64) + 1
+			val, err := doc.DataAt("last_user_id")
+			if err != nil {
+				return err
+			}
+			
+			lastID := val.(int64)
+			newID := lastID + 1
 			finalInternalID = strconv.FormatInt(newID, 10)
 
 			// Counter එක Update කරනවා
 			return tx.Update(counterRef, []firestore.Update{{Path: "last_user_id", Value: newID}})
 		})
 		if err != nil {
-			http.Error(w, "ID Generation Error", http.StatusInternalServerError)
+			http.Error(w, "ID Generation Error: "+err.Error(), http.StatusInternalServerError)
 			return
 		}
 	} else {
@@ -110,7 +141,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 		"id":              finalInternalID,
 		"username":        googleUser.Name,
 		"email":           googleUser.Email,
-		"github_user":     "", // Google නිසා දැනට හිස්
+		"github_user":     "", 
 		"about":           "",
 		"role":            "Member",
 		"img_link":        googleUser.Picture,
