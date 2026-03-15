@@ -73,40 +73,55 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	json.NewDecoder(resUser.Body).Decode(&user)
 
 	// 3. Firebase Setup (Project ID Fix එක සමඟ)
-	ctx := context.Background()
-	rawCreds := os.Getenv("FIREBASE_CREDENTIALS")
-	firebaseCreds := strings.ReplaceAll(rawCreds, "\\n", "\n")
+	// 3. Firebase Setup (Project ID සහ JSON Fix එක සමඟ)
+ctx := context.Background()
+rawCreds := os.Getenv("FIREBASE_CREDENTIALS")
 
-	var credsMap map[string]interface{}
-	if err := json.Unmarshal([]byte(firebaseCreds), &credsMap); err != nil {
-		http.Error(w, "JSON Credential Error", http.StatusInternalServerError)
-		return
-	}
+// --- පිරිසිදු කිරීමේ පියවර ---
+// 1. වටේට තියෙන හිස්තැන් අයින් කරනවා
+firebaseCreds := strings.TrimSpace(rawCreds)
+// 2. Vercel එකෙන් වටේට Quotes (") දාලා තිබ්බොත් ඒ දෙක අයින් කරනවා (වැදගත්ම දේ)
+firebaseCreds = strings.Trim(firebaseCreds, "\"")
+// 3. Newlines (\n) නිවැරදිව සකස් කරනවා
+firebaseCreds = strings.ReplaceAll(firebaseCreds, "\\n", "\n")
 
-	projectID, _ := credsMap["project_id"].(string)
+var credsMap map[string]interface{}
+// මෙතනදී දැන් පිරිසිදු කරපු firebaseCreds එක පාවිච්චි කරනවා
+if err := json.Unmarshal([]byte(firebaseCreds), &credsMap); err != nil {
+    // තාමත් අවුල් නම් එරර් එකේ විස්තර JSON එකක් විදිහටම බලාගමු
+    w.Header().Set("Content-Type", "application/json")
+    w.WriteHeader(http.StatusInternalServerError)
+    json.NewEncoder(w).Encode(map[string]interface{}{
+        "error":   "JSON Unmarshal Failed",
+        "details": err.Error(),
+        "preview": firebaseCreds[:20], // JSON එකේ මුල බලන්න
+    })
+    return
+}
 
-	// මෙතන තමයි වැදගත්ම දේ - Explicitly Project ID එක දෙනවා
-	config := &firebase.Config{ProjectID: projectID}
-	opt := option.WithCredentialsJSON([]byte(firebaseCreds))
+projectID, _ := credsMap["project_id"].(string)
 
-	app, err := firebase.NewApp(ctx, config, opt)
-	if err != nil {
-		http.Error(w, "Firebase Init Error", http.StatusInternalServerError)
-		return
-	}
+// config එකට ProjectID එක අතින් ලබාදීම
+config := &firebase.Config{ProjectID: projectID}
+opt := option.WithCredentialsJSON([]byte(firebaseCreds))
 
-	firestoreClient, err := app.Firestore(ctx)
-	if err != nil {
-		// එරර් එක ආවොත් බලාගන්න JSON එකක් විදිහට දෙනවා
-		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(http.StatusInternalServerError)
-		json.NewEncoder(w).Encode(map[string]interface{}{
-			"error":   "Firestore Connection Failed",
-			"details": err.Error(),
-		})
-		return
-	}
-	defer firestoreClient.Close()
+app, err := firebase.NewApp(ctx, config, opt)
+if err != nil {
+    http.Error(w, "Firebase Init Error: "+err.Error(), http.StatusInternalServerError)
+    return
+}
+
+firestoreClient, err := app.Firestore(ctx)
+if err != nil {
+    w.Header().Set("Content-Type", "application/json")
+    w.WriteHeader(http.StatusInternalServerError)
+    json.NewEncoder(w).Encode(map[string]interface{}{
+        "error":   "Firestore Connection Failed",
+        "details": err.Error(),
+    })
+    return
+}
+defer firestoreClient.Close()
 
 	// ---------------------------------------------------------
 	// 4. TRANSACTION & ACCOUNT LOGIC (Sequential ID)
