@@ -110,7 +110,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	if err == iterator.Done {
 		// අලුත් යූසර් කෙනෙක් - Transaction එක ආරම්භ කරමු
 		err = firestoreClient.RunTransaction(ctx, func(ctx context.Context, tx *firestore.Transaction) error {
-			counterRef := firestoreClient.Collection("system").Doc("counters")
+			counterRef := firestoreClient.Collection("counters").Doc("counters")
 			doc, err := tx.Get(counterRef)
 			if err != nil {
 				return err
