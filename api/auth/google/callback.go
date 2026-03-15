@@ -83,7 +83,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	if err == iterator.Done {
 		// අලුත් යූසර් කෙනෙක් - Transaction එකෙන් අලුත් ID එකක් ගමු
 		err = client.RunTransaction(ctx, func(ctx context.Context, tx *firestore.Transaction) error {
-			counterRef := client.Collection("system").Doc("counters")
+			counterRef := client.Collection("counters").Doc("counters")
 			doc, err := tx.Get(counterRef)
 			if err != nil {
 				return err
